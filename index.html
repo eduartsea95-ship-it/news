@@ -1,0 +1,4330 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PORTALI — Lajme të Fundit në Shqip</title>
+  <meta name="description" content="Portal profesionale lajmesh në shqip: Lajme, Ekonomi, Sport, Kulturë, Teknologji, Botë, Lifestyle, Showbiz, Opinion. Për Kosovë, Shqipëri dhe diasporë." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PORTALI — Lajme të Fundit" />
+  <meta property="og:description" content="Lajmet e fundit, breaking news dhe analiza në shqip." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="" />
+  <meta property="og:image" content="" />
+
+  <meta name="theme-color" content="#1a1a2e" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Flag Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-dark: #1a1a2e;
+      --primary-red: #dc2626;
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f0c860;
+      --glass-bg: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-luxury: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #d4af37 #f1f1f1;
+    }
+
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #b8960c);
+      border-radius: 4px;
+    }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Luxury Glass Effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-dark {
+      background: rgba(26, 26, 46, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Premium Gradient Backgrounds */
+    .gradient-luxury {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+
+    .gradient-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f0c860 50%, #daa520 100%);
+    }
+
+    .gradient-red {
+      background: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #f87171 100%);
+    }
+
+    .gradient-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+    }
+
+    .gradient-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
+    }
+
+    .gradient-purple {
+      background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%);
+    }
+
+    .gradient-orange {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%);
+    }
+
+    .gradient-brown {
+      background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #d97706 100%);
+    }
+
+    .gradient-gray {
+      background: linear-gradient(135deg, #475569 0%, #64748b 50%, #94a3b8 100%);
+    }
+
+    .gradient-pink {
+      background: linear-gradient(135deg, #db2777 0%, #ec4899 50%, #f472b6 100%);
+    }
+
+    .gradient-cyan {
+      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
+    }
+
+    /* Luxury Shadows */
+    .shadow-premium {
+      box-shadow: var(--shadow-premium);
+    }
+
+    .shadow-luxury {
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .shadow-gold {
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Hover Effects */
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-premium);
+    }
+
+    .hover-scale {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.05);
+    }
+
+    /* Premium Button */
+    .btn-premium {
+      background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-premium::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-premium:hover::before {
+      left: 100%;
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(220, 38, 38, 0.5);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f0c860 100%);
+      color: #1a1a2e;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Super Luxury Navigation */
+    .nav-container {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent) 1;
+      box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-luxury {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 0;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 14px 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 12px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--nav-gradient, linear-gradient(135deg, #dc2626, #ef4444));
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+      border-radius: 14px;
+      transform: scale(0.8);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--nav-accent, #dc2626);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translateX(-50%);
+      border-radius: 3px;
+      opacity: 0;
+    }
+
+    .nav-link:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-link:hover::after {
+      width: 50%;
+      opacity: 0;
+    }
+
+    .nav-link:hover {
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px -5px var(--nav-shadow, rgba(220, 38, 38, 0.5));
+    }
+
+    .nav-link .nav-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--nav-icon-bg, rgba(220, 38, 38, 0.1));
+      color: var(--nav-accent, #dc2626);
+      transition: all 0.4s ease;
+      font-size: 11px;
+    }
+
+    .nav-link:hover .nav-icon {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    .nav-link .nav-arrow {
+      font-size: 9px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0.6;
+    }
+
+    .nav-item:hover .nav-arrow {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    /* Category-specific colors */
+    .nav-link[data-cat="lajme"] { --nav-gradient: linear-gradient(135deg, #dc2626, #f87171); --nav-accent: #dc2626; --nav-shadow: rgba(220, 38, 38, 0.5); --nav-icon-bg: rgba(220, 38, 38, 0.1); }
+    .nav-link[data-cat="ekonomi"] { --nav-gradient: linear-gradient(135deg, #92400e, #d97706); --nav-accent: #92400e; --nav-shadow: rgba(146, 64, 14, 0.5); --nav-icon-bg: rgba(146, 64, 14, 0.1); }
+    .nav-link[data-cat="sport"] { --nav-gradient: linear-gradient(135deg, #059669, #34d399); --nav-accent: #059669; --nav-shadow: rgba(5, 150, 105, 0.5); --nav-icon-bg: rgba(5, 150, 105, 0.1); }
+    .nav-link[data-cat="kulture"] { --nav-gradient: linear-gradient(135deg, #db2777, #f472b6); --nav-accent: #db2777; --nav-shadow: rgba(219, 39, 119, 0.5); --nav-icon-bg: rgba(219, 39, 119, 0.1); }
+    .nav-link[data-cat="teknologji"] { --nav-gradient: linear-gradient(135deg, #2563eb, #60a5fa); --nav-accent: #2563eb; --nav-shadow: rgba(37, 99, 235, 0.5); --nav-icon-bg: rgba(37, 99, 235, 0.1); }
+    .nav-link[data-cat="bote"] { --nav-gradient: linear-gradient(135deg, #475569, #94a3b8); --nav-accent: #475569; --nav-shadow: rgba(71, 85, 105, 0.5); --nav-icon-bg: rgba(71, 85, 105, 0.1); }
+    .nav-link[data-cat="showbiz"] { --nav-gradient: linear-gradient(135deg, #7c3aed, #a78bfa); --nav-accent: #7c3aed; --nav-shadow: rgba(124, 58, 237, 0.5); --nav-icon-bg: rgba(124, 58, 237, 0.1); }
+    .nav-link[data-cat="ballina"] { --nav-gradient: linear-gradient(135deg, #d4af37, #f0c860); --nav-accent: #d4af37; --nav-shadow: rgba(212, 175, 55, 0.5); --nav-icon-bg: rgba(212, 175, 55, 0.1); }
+
+    /* Luxury Dropdown Menu */
+    .dropdown-luxury {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%) translateY(10px);
+      min-width: 320px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.99) 0%, rgba(248,250,252,0.98) 100%);
+      backdrop-filter: blur(30px);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .dropdown-luxury::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--dropdown-accent, linear-gradient(90deg, #dc2626, #f87171));
+    }
+
+    .nav-item:hover .dropdown-luxury {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(26, 26, 46, 0.03) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .dropdown-header h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin: 0;
+    }
+
+    .dropdown-content {
+      padding: 12px;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      color: #374151;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dropdown-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--item-gradient, linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.02)));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 16px;
+    }
+
+    .dropdown-item:hover::before {
+      opacity: 1;
+    }
+
+    .dropdown-item:hover {
+      transform: translateX(8px);
+      color: var(--item-accent, #dc2626);
+    }
+
+    .dropdown-item .item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--item-icon-bg, linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(220, 38, 38, 0.05)));
+      color: var(--item-accent, #dc2626);
+      font-size: 16px;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown-item .item-icon .fi {
+      width: 24px;
+      height: 18px;
+      border-radius: 2px;
+    }
+
+    .dropdown-item:hover .item-icon {
+      background: var(--item-accent, #dc2626);
+      color: white;
+      transform: scale(1.1) rotate(-5deg);
+      box-shadow: 0 8px 20px -5px var(--item-shadow, rgba(220, 38, 38, 0.4));
+    }
+
+    .dropdown-item .item-text {
+      flex: 1;
+    }
+
+    .dropdown-item .item-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .dropdown-item .item-desc {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .dropdown-item .item-arrow {
+      font-size: 10px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.3s ease;
+      color: var(--item-accent, #dc2626);
+    }
+
+    .dropdown-item:hover .item-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .dropdown-footer {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(26, 26, 46, 0.04) 0%, transparent 100%);
+      border-top: 1px solid rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .dropdown-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--footer-accent, #d4af37);
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-footer a:hover {
+      color: #1a1a2e;
+      gap: 12px;
+    }
+
+    /* Subcategory-specific colors */
+    .dropdown-item[data-sub="kosove"] { --item-gradient: linear-gradient(135deg, rgba(220, 38, 38, 0.08), transparent); --item-accent: #dc2626; --item-icon-bg: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(220, 38, 38, 0.05)); --item-shadow: rgba(220, 38, 38, 0.4); }
+    .dropdown-item[data-sub="shqiperi"] { --item-gradient: linear-gradient(135deg, rgba(225, 29, 72, 0.08), transparent); --item-accent: #e11d48; --item-icon-bg: linear-gradient(135deg, rgba(225, 29, 72, 0.15), rgba(225, 29, 72, 0.05)); --item-shadow: rgba(225, 29, 72, 0.4); }
+    .dropdown-item[data-sub="maqedonia"] { --item-gradient: linear-gradient(135deg, rgba(249, 115, 22, 0.08), transparent); --item-accent: #f97316; --item-icon-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05)); --item-shadow: rgba(249, 115, 22, 0.4); }
+    .dropdown-item[data-sub="diaspora"] { --item-gradient: linear-gradient(135deg, rgba(245, 158, 11, 0.08), transparent); --item-accent: #f59e0b; --item-icon-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05)); --item-shadow: rgba(245, 158, 11, 0.4); }
+    .dropdown-item[data-sub="kronika"] { --item-gradient: linear-gradient(135deg, rgba(100, 116, 139, 0.08), transparent); --item-accent: #64748b; --item-icon-bg: linear-gradient(135deg, rgba(100, 116, 139, 0.15), rgba(100, 116, 139, 0.05)); --item-shadow: rgba(100, 116, 139, 0.4); }
+
+    .logo-container {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f172a 100%);
+      padding: 5px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px -10px rgba(0,0,0,0.3), 0 0 0 1px rgba(212, 175, 55, 0.2);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .logo-container:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 50px -10px rgba(0,0,0,0.4), 0 0 0 2px rgba(212, 175, 55, 0.4);
+    }
+
+    .logo-inner {
+      border: 2px solid rgba(212, 175, 55, 0.4);
+      border-radius: 16px;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #3a3a5e, #1a1a2e);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), transparent 50%);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 30px;
+      background: linear-gradient(135deg, #f0c860, #d4af37, #b8960c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Mobile Menu Enhanced */
+    .mobile-menu-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1a1a2e, #0f172a);
+      color: #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px -5px rgba(0,0,0,0.3);
+    }
+
+    .mobile-menu-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px -5px rgba(0,0,0,0.4);
+    }
+
+    /* Premium Card */
+    .card-premium {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-luxury);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .card-premium:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-premium);
+    }
+
+    /* Category Badges */
+    .badge-premium {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Luxury Breaking News */
+    .breaking-container {
+      background: linear-gradient(90deg, #1a0f0f 0%, #450a0a 50%, #1a0f0f 100%);
+      border-top: 1px solid rgba(220, 38, 38, 0.2);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+      position: relative;
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      5% { transform: scale(1.05); box-shadow: 0 0 20px 5px rgba(220, 38, 38, 0.6); }
+      10% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      15% { transform: scale(1.05); box-shadow: 0 0 20px 5px rgba(220, 38, 38, 0.6); }
+      50% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .breaking-badge {
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.4), inset 0 1px 1px rgba(255,255,255,0.2);
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+      animation: heartBeat 2.5s infinite;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .breaking-badge::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+      animation: badgeShine 3s infinite;
+    }
+
+    @keyframes badgeShine {
+      0%, 50% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
+    }
+
+    .ticker-content {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: ticker-slide 60s linear infinite;
+    }
+
+    .ticker-content:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 40px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      transition: color 0.3s ease;
+    }
+    
+    .ticker-item:hover {
+      color: #fbbf24;
+    }
+
+    .ticker-item::after {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 4px;
+      background: #dc2626;
+      border-radius: 50%;
+      margin-left: 40px;
+      box-shadow: 0 0 10px #dc2626;
+    }
+
+    @keyframes ticker-slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Shimmer Effect */
+    .shimmer {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Pulse Animation */
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    }
+
+    .pulse-red {
+      animation: pulseRed 2s infinite;
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+
+    .group:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Line Clamp */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: linear-gradient(180deg, rgba(26, 26, 46, 0.9), rgba(15, 23, 42, 0.95));
+    }
+
+    /* Search Input */
+    .search-premium {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 50px;
+      padding: 14px 24px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-premium:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1), 0 4px 20px rgba(0, 0, 0, 0.12);
+      outline: none;
+    }
+
+    /* Featured Article */
+    .featured-article {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-article::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.8) 100%);
+      z-index: 1;
+    }
+
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2rem;
+    }
+
+    .hero-slides {
+      position: relative;
+      height: 100%;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.7s ease, transform 1s ease;
+      z-index: 1;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-slider-controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hero-slider-btn {
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-slider-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+
+    .hero-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .hero-dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .hero-dot.active {
+      background: linear-gradient(90deg, #f0c860, #dc2626);
+      box-shadow: 0 0 12px rgba(240, 200, 96, 0.6);
+    }
+
+    /* Mini Card */
+    .mini-card {
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .mini-card:hover {
+      background: linear-gradient(135deg, #fef3f2, #fff1f2);
+      border-left-color: #dc2626;
+      transform: translateX(5px);
+    }
+
+    /* Skeleton Loading */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: skeleton 1.5s ease-in-out infinite;
+    }
+
+    @keyframes skeleton {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Section Title */
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--primary-red));
+      border-radius: 2px;
+    }
+
+    /* Print Styles */
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      main { padding: 0 !important; }
+    }
+
+    /* Dark Mode - Perfected Deep Luxury */
+    .dark body {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%); /* Deep Slate Gradient */
+      color: #e2e8f0;
+    }
+
+    .dark .nav-container,
+    .dark .mobile-menu-btn {
+      background: rgba(15, 23, 42, 0.85); /* Slate 900 glass */
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dark .card-premium {
+      background: rgba(30, 41, 59, 0.6); /* Slate 800 glass */
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      color: #f1f5f9;
+    }
+    
+    .dark .card-premium:hover {
+      background: rgba(30, 41, 59, 0.8);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+    }
+
+    .dark .search-premium {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .dark .search-premium:focus {
+      border-color: #d4af37;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    /* Text Overrides */
+    .dark .text-gray-900 { color: #f8fafc !important; } /* Slate 50 */
+    .dark .text-gray-800 { color: #f1f5f9 !important; } /* Slate 100 */
+    .dark .text-gray-700 { color: #e2e8f0 !important; } /* Slate 200 */
+    .dark .text-gray-600 { color: #cbd5e1 !important; } /* Slate 300 */
+    .dark .text-gray-500 { color: #94a3b8 !important; } /* Slate 400 */
+    .dark .text-gray-400 { color: #64748b !important; } /* Slate 500 */
+    
+    /* Background Overrides */
+    .dark .bg-white { background-color: rgba(30, 41, 59, 0.5) !important; backdrop-filter: blur(8px); }
+    .dark .bg-gray-50 { background-color: rgba(15, 23, 42, 0.4) !important; }
+    .dark .bg-gray-100 { background-color: rgba(15, 23, 42, 0.6) !important; }
+    
+    /* Border Overrides */
+    .dark .border-gray-100 { border-color: rgba(255, 255, 255, 0.08) !important; }
+    .dark .border-gray-200 { border-color: rgba(255, 255, 255, 0.12) !important; }
+    
+    /* Specific Components */
+    .dark .nav-link { color: #e2e8f0; }
+    .dark .nav-link:hover { color: #fff; }
+    .dark .nav-link .nav-icon { background: rgba(255,255,255,0.05); }
+    
+    .dark .shadow-luxury { box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+    
+    .dark .dropdown-luxury {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    
+    .dark .dropdown-header {
+      background: rgba(2, 6, 23, 0.5);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .dark .dropdown-header h4 { color: #f0c860; text-shadow: 0 0 10px rgba(240, 200, 96, 0.3); }
+    
+    .dark .dropdown-item { color: #cbd5e1; }
+    .dark .dropdown-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    
+    .dark .dropdown-footer {
+      background: rgba(2, 6, 23, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Admin Panel Dark Fixes */
+    .dark table thead { background: rgba(0,0,0,0.3); color: #cbd5e1; }
+    .dark table tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    /* Input & Forms */
+    .dark select, .dark input, .dark textarea {
+      background-color: rgba(15, 23, 42, 0.8) !important;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    /* Bottom Mobile Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 250, 255, 0.92) 55%, rgba(238, 242, 255, 0.88) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 -18px 40px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      padding-bottom: env(safe-area-inset-bottom);
+      display: none;
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px 18px 18px;
+    }
+
+    .bottom-nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #475569;
+      padding: 10px 6px;
+      border-radius: 20px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, background 0.35s ease;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(240, 243, 255, 0.7));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 22px rgba(15, 23, 42, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bottom-nav-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(212, 175, 55, 0.18), rgba(220, 38, 38, 0.12), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .bottom-nav-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(248, 250, 252, 0.5));
+      color: #1e293b;
+      font-size: 13px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-nav-link:hover {
+      transform: translateY(-3px);
+      color: #1e293b;
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.18);
+    }
+
+    .bottom-nav-link:hover::before {
+      opacity: 1;
+    }
+
+    .bottom-nav-link.active .bottom-nav-icon {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(220, 38, 38, 0.7));
+      color: #1a1a2e;
+      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.35);
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .bottom-nav-link.active {
+      color: #1a1a2e;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(220, 38, 38, 0.18));
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 34px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Mobile Drawer Navigation */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+    }
+
+    .mobile-drawer-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .mobile-drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(86vw, 360px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.2);
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-drawer.open {
+      pointer-events: auto;
+    }
+
+    .mobile-drawer.open .mobile-drawer-overlay {
+      opacity: 1;
+    }
+
+    .mobile-drawer.open .mobile-drawer-panel {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      background: rgba(248, 250, 252, 0.7);
+    }
+
+    .mobile-drawer-link:hover {
+      transform: translateX(4px);
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .dark .mobile-drawer-panel {
+      background: rgba(15, 23, 42, 0.95);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dark .mobile-drawer-link {
+      background: rgba(15, 23, 42, 0.6);
+      color: #e2e8f0;
+    }
+
+    .dark .mobile-drawer-link:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .mobile-sub-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.06);
+      color: #475569;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-sub-toggle i {
+      transition: transform 0.3s ease;
+    }
+
+    .mobile-sub-toggle.open {
+      background: rgba(212, 175, 55, 0.2);
+      color: #b45309;
+    }
+
+    .mobile-sub-toggle.open i {
+      transform: rotate(180deg);
+    }
+
+    .mobile-sub-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .mobile-sub-list.open {
+      max-height: 600px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-desktop { display: none; }
+      .mobile-menu { display: block; }
+    }
+
+    @media (min-width: 1025px) {
+      .nav-desktop { display: flex; }
+      .mobile-menu { display: none; }
+    }
+
+    /* Enhanced Navigation Animations */
+    @keyframes navShine {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .nav-link:hover::after {
+      animation: navShine 0.6s ease-out;
+    }
+
+    @keyframes dropdownFadeIn {
+      0% { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.95); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    .nav-item:hover .dropdown-luxury {
+      animation: dropdownFadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes itemSlideIn {
+      0% { opacity: 0; transform: translateX(-20px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .nav-item:hover .dropdown-item {
+      animation: itemSlideIn 0.3s ease-out forwards;
+    }
+
+    .nav-item:hover .dropdown-item:nth-child(1) { animation-delay: 0.05s; }
+    .nav-item:hover .dropdown-item:nth-child(2) { animation-delay: 0.1s; }
+    .nav-item:hover .dropdown-item:nth-child(3) { animation-delay: 0.15s; }
+    .nav-item:hover .dropdown-item:nth-child(4) { animation-delay: 0.2s; }
+    .nav-item:hover .dropdown-item:nth-child(5) { animation-delay: 0.25s; }
+
+    /* Glow Effect on Hover */
+    .nav-link:hover {
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Floating Animation for Logo */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .logo-container:hover {
+      animation: logoFloat 2s ease-in-out infinite;
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Selection Color */
+    ::selection {
+      background: var(--accent-gold);
+      color: var(--primary-dark);
+    }
+
+    /* App-like Mobile UX Enhancements */
+    #app {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      will-change: opacity, transform;
+    }
+
+    #app.page-fade {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    button, a, input, textarea, select {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-premium:active,
+    .btn-gold:active,
+    .nav-link:active,
+    .mobile-menu-btn:active,
+    .dropdown-item:active,
+    .card-premium:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes mobileFadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+      }
+
+      main {
+        padding-bottom: 5rem;
+      }
+
+      footer {
+        padding-bottom: 5rem;
+      }
+
+      .footer-newsletter {
+        display: none !important;
+      }
+
+      .header-search {
+        display: none !important;
+      }
+
+      #app > * {
+        animation: mobileFadeIn 0.35s ease both;
+      }
+
+      .card-premium {
+        border-radius: 20px;
+      }
+
+      .nav-container {
+        backdrop-filter: blur(24px);
+      }
+
+      .nav-container .max-w-7xl {
+        padding-top: 0.35rem !important;
+        padding-bottom: 0.35rem !important;
+      }
+
+      .logo-container {
+        border-radius: 16px;
+      }
+
+      .logo-inner {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+
+      .logo-text {
+        font-size: 18px;
+      }
+
+      header h1.font-display {
+        font-size: 1.35rem !important;
+        line-height: 1.05 !important;
+      }
+
+      header .text-[10px] {
+        font-size: 7px !important;
+      }
+
+      .search-premium {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      #btnSearch {
+        padding: 7px 14px !important;
+        font-size: 10px !important;
+      }
+
+      .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.35);
+      }
+
+      .mobile-menu .font-black {
+        font-size: 10px !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[100] bg-white px-4 py-2 rounded-lg shadow-lg">Kalo te përmbajtja</a>
+
+  <!-- Top Bar -->
+  <div class="gradient-luxury text-white">
+    <div class="max-w-7xl mx-auto px-4 py-2">
+      <div class="flex items-center justify-between text-sm">
+        <div class="flex items-center gap-6">
+          <div class="hidden sm:flex items-center gap-3 text-xs font-bold tracking-widest text-gray-200 bg-white/5 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md shadow-lg transition-all hover:bg-white/10 hover:border-amber-500/30 group">
+            <span class="flex items-center gap-2">
+              <i class="fas fa-calendar-alt text-amber-400 group-hover:rotate-12 transition-transform drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]"></i>
+              <span id="topDate" class="uppercase"></span>
+            </span>
+          </div>
+          <div id="weatherWidget" class="hidden md:flex items-center gap-4 text-xs font-bold tracking-widest text-gray-200 bg-white/5 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md shadow-lg transition-all hover:bg-white/10 hover:border-amber-500/30 group">
+            <span class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-red-500 group-hover:scale-110 transition-transform drop-shadow-[0_0_8px_rgba(239,68,68,0.6)]"></i>
+              <span id="userLocation" class="uppercase">Gjetja...</span>
+            </span>
+            <span class="w-px h-3 bg-gradient-to-b from-transparent via-white/30 to-transparent"></span>
+            <span class="flex items-center gap-2">
+              <i id="weatherIcon" class="fas fa-sun text-amber-400 group-hover:rotate-180 transition-transform duration-700 drop-shadow-[0_0_10px_rgba(251,191,36,0.6)]"></i>
+              <span id="userTemp">--°C</span>
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#/trending" data-nav class="flex items-center gap-2 hover:text-amber-400 transition-colors">
+            <i class="fas fa-fire text-orange-400"></i>
+            <span class="hidden sm:inline">Trend</span>
+          </a>
+          <button id="btnAdmin" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition-all">
+            <i class="fas fa-cog"></i>
+            <span class="hidden sm:inline">Paneli</span>
+          </button>
+          <button id="btnTheme" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all" title="Ndrysho temën">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 nav-container">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex flex-col lg:flex-row items-center gap-6">
+        <!-- Luxury Logo -->
+        <a href="#/" class="flex items-center gap-4 group">
+          <div class="logo-container hover-lift">
+            <div class="logo-inner">
+              <span class="logo-text">P</span>
+            </div>
+          </div>
+          <div class="text-center lg:text-left">
+            <h1 class="font-display text-4xl font-black tracking-tighter text-gray-900 group-hover:text-red-600 transition-colors">
+              PORTALI
+            </h1>
+            <p class="text-[10px] text-amber-600 font-bold tracking-[0.2em] uppercase">Ekselenca në Informim</p>
+          </div>
+        </a>
+
+        <!-- Search -->
+        <div class="flex-1 w-full lg:w-auto header-search">
+          <div class="relative max-w-xl mx-auto">
+            <input id="globalSearch" type="search" placeholder="Eksploro lajmet më të fundit..." class="search-premium w-full text-center lg:text-left !bg-gray-50/50" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="btnSearch" class="btn-gold !py-2 !px-6 !text-sm flex items-center gap-2">
+            <i class="fas fa-search text-xs"></i> Kërko
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-t border-gray-100/50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="nav-desktop nav-luxury" id="navCats">
+          <!-- Navigation will be rendered here -->
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu flex items-center justify-between py-2">
+          <a href="#/" class="flex items-center gap-3 group px-3 py-2 rounded-2xl bg-white/80 border border-amber-200/60 shadow-lg backdrop-blur-md hover:shadow-xl transition-all">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white shadow-md">
+              <i class="fas fa-home text-sm"></i>
+            </span>
+            <span class="font-black text-gray-900 uppercase text-[11px] tracking-[0.2em] group-hover:text-amber-600 transition-colors">Ballina</span>
+          </a>
+          <button id="mobileMenuBtn" class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breaking News Ticker -->
+  <div class="breaking-container text-white py-2.5 overflow-hidden">
+    <div class="flex items-center max-w-7xl mx-auto px-4 gap-4">
+      <span class="breaking-badge flex items-center gap-2 px-4 py-1.5 rounded-lg font-black text-[10px] tracking-[0.15em] whitespace-nowrap">
+        <i class="fas fa-bolt text-amber-300 animate-pulse"></i>
+        E FUNDIT
+      </span>
+      <div class="flex-1 overflow-hidden ticker-wrap">
+        <div id="breakingTicker" class="ticker-content">
+          <!-- Breaking news items will be rendered here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ad Banner -->
+  <div id="adTop" class="no-print bg-gray-100 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="rounded-2xl border-2 border-dashed border-gray-300 bg-white p-6 text-center">
+        <div class="flex items-center justify-center gap-3 text-gray-400">
+          <i class="fas fa-ad text-2xl"></i>
+          <span id="adTopLabel" class="font-medium">Hapësirë Reklame (970x90)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main" class="max-w-7xl mx-auto px-4 py-8">
+    <div id="app" class="min-h-[60vh]"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="gradient-luxury text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-10">
+      <div id="adFooterWide" class="no-print card-premium p-5 text-center mb-8">
+        <div class="border-2 border-dashed border-white/20 rounded-xl p-5 bg-white/5">
+          <div class="text-white/70 flex items-center justify-center gap-2">
+            <i class="fas fa-ad"></i> <span id="adFooterWideLabel">Reklamë (970x90)</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
+              <span class="font-display text-2xl font-black text-gray-900">P</span>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-black">PORTALI</h3>
+              <p class="text-xs text-gray-400">Lajme të fundit në shqip</p>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Portal profesionale lajmesh me përmbajtje të përditësuar për Kosovën, Shqipërinë dhe diasporën.
+          </p>
+          <div class="mt-4 flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover-scale">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover-scale">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover-scale">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover-scale">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+            <i class="fas fa-layer-group text-amber-400"></i>
+            Rubrika
+          </h4>
+          <div id="footerCats" class="grid grid-cols-2 gap-2 text-sm">
+            <!-- Footer categories will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+            <i class="fas fa-link text-amber-400"></i>
+            Linkat e Shpejta
+          </h4>
+          <div class="space-y-2 text-sm text-gray-300">
+            <a href="#/rreth" data-nav class="block hover:text-amber-400 transition-colors">Rreth Nesh</a>
+            <a href="#/kontakt" data-nav class="block hover:text-amber-400 transition-colors">Kontakt</a>
+            <a href="#/politika" data-nav class="block hover:text-amber-400 transition-colors">Politika e Privatësisë</a>
+            <a href="#/reklama" data-nav class="block hover:text-amber-400 transition-colors">Reklamo</a>
+            <a href="#/admin" data-nav class="block hover:text-amber-400 transition-colors">Paneli</a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-newsletter hidden md:block">
+          <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+            <i class="fas fa-envelope text-amber-400"></i>
+            Newsletter
+          </h4>
+          <p class="text-gray-400 text-sm mb-4">Abonohu për të marrë lajmet kryesore çdo mëngjes.</p>
+          <div class="flex gap-2">
+            <input id="newsletterEmail" class="flex-1 px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400" placeholder="Email juaj" type="email" />
+            <button id="btnNewsletter" class="px-4 py-2 rounded-xl gradient-gold text-gray-900 font-bold hover:shadow-gold transition-all">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+          <div id="newsletterMsg" class="mt-2 text-xs text-gray-400"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+        <p>© <span id="year"></span> PORTALI. Të gjitha të drejtat e rezervuara.</p>
+        <div class="flex items-center gap-4">
+          <span>Powered by <span class="text-amber-400 font-bold">PORTALI</span></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <a href="#/" data-nav class="bottom-nav-link" data-tab="home">
+        <span class="bottom-nav-icon"><i class="fas fa-house"></i></span>
+        <span>Ballina</span>
+      </a>
+      <a href="#" data-menu class="bottom-nav-link" data-tab="menu">
+        <span class="bottom-nav-icon"><i class="fas fa-bars"></i></span>
+        <span>Menu</span>
+      </a>
+      <a href="#/kategoria/lajme" data-nav class="bottom-nav-link" data-tab="lajme">
+        <span class="bottom-nav-icon"><i class="fas fa-newspaper"></i></span>
+        <span>Lajme</span>
+      </a>
+      <a href="#/kerko" data-nav class="bottom-nav-link" data-tab="kerko">
+        <span class="bottom-nav-icon"><i class="fas fa-magnifying-glass"></i></span>
+        <span>Kërko</span>
+      </a>
+      <a href="#/admin" data-nav class="bottom-nav-link" data-tab="admin">
+        <span class="bottom-nav-icon"><i class="fas fa-user-gear"></i></span>
+        <span>Paneli</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-overlay" data-close></div>
+    <div class="mobile-drawer-panel">
+      <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
+            <span class="font-display text-xl font-black text-gray-900">P</span>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-black text-gray-900">PORTALI</h3>
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em]">Menu</p>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" data-close>
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="p-4 flex-1 overflow-y-auto">
+        <div id="mobileNavCats" class="space-y-2"></div>
+      </div>
+      <div class="p-4 border-t border-gray-100">
+        <a href="#/admin" data-nav class="mobile-drawer-link justify-center">
+          <i class="fas fa-user-gear"></i>
+          <span>Paneli</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalRoot"></div>
+
+  <script>
+    /********************** 
+     *  Utilities
+     **********************/
+    const $ = (sel, el = document) => el.querySelector(sel);
+    const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+
+    const DEFAULT_CATEGORIES = [
+      { slug: 'lajme', label: 'Lajme', icon: 'fa-newspaper', color: 'red', gradient: 'gradient-red', bgFrom: 'from-red-50', bgTo: 'to-rose-50', text: 'text-red-700', border: 'border-red-300', accent: '#dc2626',
+        subcategories: [
+          { slug: 'kosove', label: 'Kosovë', icon: 'fas fa-flag', accent: '#dc2626' },
+          { slug: 'shqiperi', label: 'Shqipëri', icon: 'fas fa-flag', accent: '#e11d48' },
+          { slug: 'maqedonia-e-veriut', label: 'Maqedonia e Veriut', icon: 'fas fa-flag-checkered', accent: '#f97316' },
+          { slug: 'diaspora', label: 'Diaspora', icon: 'fas fa-plane-departure', accent: '#f59e0b' },
+          { slug: 'kronika-e-zeze', label: 'Kronika e Zezë', icon: 'fas fa-gavel', accent: '#64748b' }
+        ]
+      },
+      { slug: 'bote', label: 'Botë', icon: 'fa-globe', color: 'gray', gradient: 'gradient-gray', bgFrom: 'from-slate-50', bgTo: 'to-gray-100', text: 'text-slate-700', border: 'border-slate-300', accent: '#64748b',
+        subcategories: [
+          { slug: 'global', label: 'Global', icon: 'fas fa-globe-americas', accent: '#64748b' },
+          { slug: 'europa', label: 'Europa', icon: 'fas fa-landmark', accent: '#64748b' },
+          { slug: 'shba', label: 'SHBA', icon: 'fas fa-flag-usa', accent: '#64748b' },
+          { slug: 'lindja-e-mesme', label: 'Lindja e Mesme', icon: 'fas fa-mosque', accent: '#64748b' },
+          { slug: 'azi', label: 'Azi', icon: 'fas fa-globe-asia', accent: '#64748b' },
+          { slug: 'konflikte', label: 'Konflikte', icon: 'fas fa-fire-alt', accent: '#64748b' },
+          { slug: 'mjedisi', label: 'Mjedisi', icon: 'fas fa-leaf', accent: '#64748b' }
+        ]
+      },
+      { slug: 'ekonomi', label: 'Ekonomi', icon: 'fa-chart-line', color: 'brown', gradient: 'gradient-brown', bgFrom: 'from-amber-50', bgTo: 'to-orange-100', text: 'text-amber-800', border: 'border-amber-300', accent: '#92400e',
+        subcategories: [
+          { slug: 'biznes', label: 'Biznes', icon: 'fas fa-briefcase', accent: '#92400e' },
+          { slug: 'bote', label: 'Botë', icon: 'fas fa-globe', accent: '#92400e' },
+          { slug: 'bujqesi', label: 'Bujqësi', icon: 'fas fa-seedling', accent: '#92400e' },
+          { slug: 'financa', label: 'Financa', icon: 'fas fa-coins', accent: '#92400e' },
+          { slug: 'energjetika', label: 'Energjetika', icon: 'fas fa-bolt', accent: '#92400e' },
+          { slug: 'prodhime-vendore', label: 'Prodhime Vendore', icon: 'fas fa-industry', accent: '#92400e' }
+        ]
+      },
+      { slug: 'sport', label: 'Sport', icon: 'fa-futbol', color: 'green', gradient: 'gradient-emerald', bgFrom: 'from-green-50', bgTo: 'to-lime-50', text: 'text-green-700', border: 'border-green-300', accent: '#16a34a',
+        subcategories: [
+          { slug: 'futboll', label: 'Futboll', icon: 'fas fa-futbol', accent: '#16a34a' },
+          { slug: 'basketboll', label: 'Basketboll', icon: 'fas fa-basketball', accent: '#16a34a' },
+          { slug: 'sportet-luftarake', label: 'Sportet Luftarake', icon: 'fas fa-hand-fist', accent: '#16a34a' },
+          { slug: 'esports', label: 'eSports', icon: 'fas fa-gamepad', accent: '#16a34a' },
+          { slug: 'transferimet', label: 'Transferimet', icon: 'fas fa-right-left', accent: '#16a34a' },
+          { slug: 'automoto', label: 'Automoto', icon: 'fas fa-car', accent: '#16a34a' },
+          { slug: 'tenis', label: 'Tenis', icon: 'fas fa-table-tennis-paddle-ball', accent: '#16a34a' }
+        ]
+      },
+      { slug: 'kulture', label: 'Kulturë', icon: 'fa-palette', color: 'pink', gradient: 'gradient-pink', bgFrom: 'from-pink-50', bgTo: 'to-rose-50', text: 'text-pink-700', border: 'border-pink-300', accent: '#db2777',
+        subcategories: [
+          { slug: 'cult-plus', label: 'Cult+', icon: 'fas fa-plus', accent: '#db2777' },
+          { slug: 'fakte', label: 'Fakte', icon: 'fas fa-circle-info', accent: '#db2777' },
+          { slug: 'fjalet', label: 'Fjalët', icon: 'fas fa-quote-right', accent: '#db2777' },
+          { slug: 'muzika', label: 'Muzika', icon: 'fas fa-music', accent: '#db2777' },
+          { slug: 'histori', label: 'Histori', icon: 'fas fa-landmark', accent: '#db2777' },
+          { slug: 'pamart', label: 'PamArt', icon: 'fas fa-image', accent: '#db2777' },
+          { slug: 'skena', label: 'Skena', icon: 'fas fa-masks-theater', accent: '#db2777' }
+        ]
+      },
+      { slug: 'teknologji', label: 'Teknologji', icon: 'fa-microchip', color: 'blue', gradient: 'gradient-blue', bgFrom: 'from-blue-50', bgTo: 'to-sky-50', text: 'text-blue-700', border: 'border-blue-300', accent: '#2563eb',
+        subcategories: [
+          { slug: 'ai', label: 'AI', icon: 'fas fa-brain', accent: '#2563eb' },
+          { slug: 'paisjet-smart', label: 'Paisjet Smart', icon: 'fas fa-mobile-screen-button', accent: '#2563eb' },
+          { slug: 'auto-transport', label: 'Auto & Transport', icon: 'fas fa-car-side', accent: '#2563eb' }
+        ]
+      },
+      { slug: 'showbiz', label: 'Showbiz', icon: 'fa-star', color: 'purple', gradient: 'gradient-purple', bgFrom: 'from-purple-50', bgTo: 'to-fuchsia-50', text: 'text-purple-700', border: 'border-purple-300', accent: '#7c3aed',
+        subcategories: [
+          { slug: 'magazine', label: 'Magazine', icon: 'fas fa-book-open', accent: '#7c3aed' },
+          { slug: 'vip', label: 'VIP', icon: 'fas fa-crown', accent: '#7c3aed' },
+          { slug: 'muzike', label: 'Muzikë', icon: 'fas fa-music', accent: '#7c3aed' },
+          { slug: 'film', label: 'Film', icon: 'fas fa-film', accent: '#7c3aed' },
+          { slug: 'mode', label: 'Modë', icon: 'fas fa-tshirt', accent: '#7c3aed' },
+          { slug: 'evente', label: 'Evente', icon: 'fas fa-calendar-days', accent: '#7c3aed' }
+        ]
+      }
+    ];
+    let CATEGORIES = DEFAULT_CATEGORIES;
+
+    const THEMES = {
+      red: { gradient: 'gradient-red', bgFrom: 'from-red-50', bgTo: 'to-rose-50', text: 'text-red-700', border: 'border-red-300', accent: '#dc2626' },
+      blue: { gradient: 'gradient-blue', bgFrom: 'from-blue-50', bgTo: 'to-sky-50', text: 'text-blue-700', border: 'border-blue-300', accent: '#2563eb' },
+      green: { gradient: 'gradient-emerald', bgFrom: 'from-green-50', bgTo: 'to-lime-50', text: 'text-green-700', border: 'border-green-300', accent: '#16a34a' },
+      gold: { gradient: 'gradient-gold', bgFrom: 'from-amber-50', bgTo: 'to-yellow-50', text: 'text-amber-700', border: 'border-amber-300', accent: '#d4af37' },
+      purple: { gradient: 'gradient-purple', bgFrom: 'from-purple-50', bgTo: 'to-fuchsia-50', text: 'text-purple-700', border: 'border-purple-300', accent: '#7c3aed' },
+      orange: { gradient: 'gradient-orange', bgFrom: 'from-orange-50', bgTo: 'to-red-50', text: 'text-orange-700', border: 'border-orange-300', accent: '#ea580c' },
+      brown: { gradient: 'gradient-brown', bgFrom: 'from-amber-50', bgTo: 'to-orange-100', text: 'text-amber-800', border: 'border-amber-300', accent: '#92400e' },
+      pink: { gradient: 'gradient-pink', bgFrom: 'from-pink-50', bgTo: 'to-rose-50', text: 'text-pink-700', border: 'border-pink-300', accent: '#db2777' },
+      gray: { gradient: 'gradient-gray', bgFrom: 'from-slate-50', bgTo: 'to-gray-100', text: 'text-slate-700', border: 'border-slate-300', accent: '#64748b' },
+      cyan: { gradient: 'gradient-cyan', bgFrom: 'from-cyan-50', bgTo: 'to-sky-50', text: 'text-cyan-700', border: 'border-cyan-300', accent: '#0891b2' },
+    };
+
+    const STATUS = { DRAFT: 'Draft', PENDING: 'Në pritje', PUBLISHED: 'Publikuar' };
+    const ROLES = { ADMIN: 'Administrator', EDITOR: 'Redaktor', REPORTER: 'Gazetar' };
+
+    const fmtDate = (d) => {
+      try {
+        return new Intl.DateTimeFormat('sq-AL', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(d));
+      } catch { return new Date(d).toLocaleString(); }
+    };
+
+    const fmtDateShort = (d) => {
+      try {
+        return new Intl.DateTimeFormat('sq-AL', { dateStyle: 'medium' }).format(new Date(d));
+      } catch { return new Date(d).toLocaleDateString(); }
+    };
+
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
+
+    const slugify = (s) => String(s || '').toLowerCase().trim().replace(/ë/g, 'e').replace(/ç/g, 'c').replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+
+    const escapeHtml = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+
+    const stripHtml = (s) => String(s ?? '').replace(/<[^>]+>/g, '').trim();
+
+    const niceNumber = (n) => {
+      const x = Number(n || 0);
+      if (x >= 1000000) return (x / 1000000).toFixed(1).replace('.0', '') + 'M';
+      if (x >= 1000) return (x / 1000).toFixed(1).replace('.0', '') + 'K';
+      return String(x);
+    };
+
+    const parseYouTubeId = (url) => {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) return u.pathname.replace('/', '');
+        if (u.searchParams.get('v')) return u.searchParams.get('v');
+        if (u.pathname.includes('/embed/')) return u.pathname.split('/embed/')[1];
+      } catch { }
+      return null;
+    };
+
+    const setMeta = ({ title, description, ogImage, ogType = 'website', url }) => {
+      if (title) document.title = title;
+      if (description) $('meta[name="description"]')?.setAttribute('content', description);
+      if (ogImage) $('meta[property="og:image"]')?.setAttribute('content', ogImage);
+      if (url) $('meta[property="og:url"]')?.setAttribute('content', url);
+    };
+
+    const toast = (msg, type = 'info') => {
+      const root = document.body;
+      const el = document.createElement('div');
+      el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] max-w-[95vw] w-[520px]';
+      const bgClass = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-red-600' : 'bg-gray-900';
+      el.innerHTML = `<div class="${bgClass} text-white px-6 py-4 rounded-2xl shadow-premium flex items-center gap-3"><i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i><span>${escapeHtml(msg)}</span></div>`;
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    };
+
+    /********************** 
+     *  Storage & State
+     **********************/
+    const STORAGE_KEY = 'portal_luxury_v2';
+
+    const defaultState = () => {
+      const now = Date.now();
+
+      const media = [
+        {
+          id: uid(),
+          type: 'image',
+          title: 'Pamje nga Prishtina',
+          credit: 'Portali / Arkiv',
+          createdAt: now - 1000 * 60 * 60 * 24 * 15,
+          dataUrl: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1a1a2e"/>
+                  <stop offset="1" stop-color="#dc2626"/>
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#g1)"/>
+              <text x="50%" y="50%" fill="white" font-family="Georgia" font-size="64" text-anchor="middle" font-weight="bold">PORTALI</text>
+            </svg>
+          `)
+        },
+        {
+          id: uid(),
+          type: 'image',
+          title: 'Stadium',
+          credit: 'Portali / Arkiv',
+          createdAt: now - 1000 * 60 * 60 * 24 * 9,
+          dataUrl: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900">
+              <rect width="100%" height="100%" fill="#0f172a"/>
+              <circle cx="50%" cy="45%" r="200" fill="#10b981" opacity="0.2"/>
+              <text x="50%" y="52%" fill="white" font-family="Georgia" font-size="56" text-anchor="middle">SPORT</text>
+            </svg>
+          `)
+        },
+        {
+          id: uid(),
+          type: 'image',
+          title: 'Teknologji',
+          credit: 'Portali / Arkiv',
+          createdAt: now - 1000 * 60 * 60 * 24 * 6,
+          dataUrl: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900">
+              <rect width="100%" height="100%" fill="#0c4a6e"/>
+              <path d="M0 600 Q400 400 800 600 T1600 600" stroke="#06b6d4" stroke-width="8" fill="none" opacity="0.3"/>
+              <text x="50%" y="52%" fill="white" font-family="Georgia" font-size="56" text-anchor="middle">TEKNOLOGJI</text>
+            </svg>
+          `)
+        }
+      ];
+
+      const mediaByTitle = (t) => media.find(m => m.title === t)?.id;
+
+      const articles = [
+        {
+          id: uid(),
+          title: 'Qeveria prezanton paketën e re ekonomike për bizneset lokale',
+          slug: 'qeveria-prezanton-paketen-e-re-ekonomike-per-bizneset-lokale',
+          excerpt: 'Masat e reja synojnë lehtësimin e barrës fiskale dhe nxitjen e punësimit, me fokus në NVM-të.',
+          contentHtml: `<p>Qeveria ka prezantuar sot një paketë të re ekonomike që synon të mbështesë bizneset locale.</p><p>Sipas autoriteteve, paketa përfshin lehtësime tatimore, subvencione të targetuara dhe një fond garancie për kredi.</p>`,
+          categories: ['ekonomi', 'lajme'],
+          tags: ['ekonomi', 'biznes', 'paketë'],
+          author: 'Ardian Krasniqi',
+          authorRole: 'Gazetar',
+          status: STATUS.PUBLISHED,
+          featured: true,
+          breaking: true,
+          mainImageId: mediaByTitle('Pamje nga Prishtina'),
+          galleryImageIds: [],
+          videoUrl: '',
+          publishedAt: now - 1000 * 60 * 40,
+          scheduledAt: null,
+          createdAt: now - 1000 * 60 * 60 * 7,
+          updatedAt: now - 1000 * 60 * 45,
+          revisions: [],
+          views: 0,
+          viewLogByDay: {},
+        },
+        {
+          id: uid(),
+          title: 'Derbi i javës: spektakël në tribunë dhe gol në minutat e fundit',
+          slug: 'derbi-i-javes-spektakel-ne-tribune-dhe-gol-ne-minutat-e-fundit',
+          excerpt: 'Ndeshja përfundoi me rezultat minimal, ndërsa trajnerët komentuan vendimet taktike pas takimit.',
+          contentHtml: `<p>Atmosfera në stadium ishte elektrizuese. Tifozët krijuan një koreografi të rrallë.</p>`,
+          categories: ['sport'],
+          tags: ['sport', 'derbi'],
+          author: 'Drita Gashi',
+          authorRole: 'Gazetare',
+          status: STATUS.PUBLISHED,
+          featured: true,
+          breaking: false,
+          mainImageId: mediaByTitle('Stadium'),
+          publishedAt: now - 1000 * 60 * 90,
+          createdAt: now - 1000 * 60 * 60 * 12,
+          updatedAt: now - 1000 * 60 * 80,
+          revisions: [],
+          views: 0,
+          viewLogByDay: {},
+        },
+        {
+          id: uid(),
+          title: 'Raporti: Inteligjenca Artificiale po ndryshon tregun e punës në rajon',
+          slug: 'raporti-inteligjenca-artificiale-po-ndryshon-tregun-e-punes-ne-rajon',
+          excerpt: 'Pozitat e reja kërkojnë aftësi digjitale, ndërsa kompanitë kërkojnë rishkollim të stafit.',
+          contentHtml: `<p>Një raport i publikuar këtë javë tregon se adoptimi i inteligjencës artificiale po përshpejton.</p>`,
+          categories: ['teknologji', 'ekonomi'],
+          tags: ['AI', 'teknologji'],
+          author: 'Blerta Qeriqi',
+          authorRole: 'Redaktore',
+          status: STATUS.PUBLISHED,
+          featured: false,
+          breaking: true,
+          mainImageId: mediaByTitle('Teknologji'),
+          publishedAt: now - 1000 * 60 * 10,
+          createdAt: now - 1000 * 60 * 60 * 10,
+          updatedAt: now - 1000 * 60 * 15,
+          revisions: [],
+          views: 0,
+          viewLogByDay: {},
+        },
+        {
+          id: uid(),
+          title: 'Kryeministri viziton projektet e reja në Prishtinë',
+          slug: 'kryeministri-viziton-projektet-e-reja-ne-prishtine',
+          excerpt: 'Kryeministri ka inspektuar punimet për zgjerimin e rrugëve kryesore dhe ndërtimin e parqeve të reja.',
+          contentHtml: `<p>Kryeministri së bashku me kryetarin e komunës ka vizitur sot vendet e punës.</p>`,
+          categories: ['lajme'],
+          tags: ['Kosovë', 'kryeministri'],
+          author: 'Valbona Bajrami',
+          authorRole: 'Gazetare',
+          status: STATUS.PUBLISHED,
+          featured: true,
+          breaking: false,
+          mainImageId: mediaByTitle('Pamje nga Prishtina'),
+          publishedAt: now - 1000 * 60 * 15,
+          createdAt: now - 1000 * 60 * 60 * 2,
+          updatedAt: now - 1000 * 60 * 15,
+          revisions: [],
+          views: 0,
+          viewLogByDay: {},
+        },
+        {
+          id: uid(),
+          title: 'Skandali në Tiranë: Hetohet rasti i korruptimit',
+          slug: 'skandali-ne-tirane-hetohet-rasti-i-korruptimit',
+          excerpt: 'Prokuroria ka nisur hetime në lidhje me rastet e dyshimta të korruptimit në bashkinë e Tiranës.',
+          contentHtml: `<p>Prokuroria e Përgjithshme ka nisur hetime të plota pas publikimit të dokumentave.</p>`,
+          categories: ['lajme'],
+          tags: ['Shqipëri', 'Tiranë'],
+          author: 'Genc Hoxha',
+          authorRole: 'Gazetar',
+          status: STATUS.PUBLISHED,
+          featured: false,
+          breaking: true,
+          mainImageId: mediaByTitle('Pamje nga Prishtina'),
+          publishedAt: now - 1000 * 60 * 5,
+          createdAt: now - 1000 * 60 * 30,
+          updatedAt: now - 1000 * 60 * 5,
+          revisions: [],
+          views: 0,
+          viewLogByDay: {},
+        },
+      ];
+
+      const users = [
+        { id: uid(), username: 'admin', password: 'admin123', role: ROLES.ADMIN, name: 'Administrator', createdAt: now - 1000 * 60 * 60 * 24 },
+        { id: uid(), username: 'redaktor', password: 'redaktor123', role: ROLES.EDITOR, name: 'Redaktor Kryesor', createdAt: now - 1000 * 60 * 60 * 24 },
+        { id: uid(), username: 'gazetar', password: 'gazetar123', role: ROLES.REPORTER, name: 'Gazetar', createdAt: now - 1000 * 60 * 60 * 24 },
+      ];
+
+      return {
+        version: 2,
+        settings: {
+          siteName: 'PORTALI',
+          siteTagline: 'Lajme të shpejta • Analiza • Sport',
+          locale: 'sq-AL',
+          adsEnabled: true,
+          adSlots: {
+            top: { type: 'text', value: 'Hapësirë Reklame (970x90)', url: '' },
+            homeMid: { type: 'text', value: 'Reklamë (970x90)', url: '' },
+            sidebar: { type: 'text', value: 'Reklamë (300x250)', url: '' },
+            homeSide: { type: 'text', value: 'Reklamë (300x250)', url: '' },
+            sidebarTall: { type: 'text', value: 'Reklamë (300x600)', url: '' },
+            articleInline: { type: 'text', value: 'Reklamë (728x90)', url: '' },
+            footerWide: { type: 'text', value: 'Reklamë (970x90)', url: '' }
+          }
+        },
+        users,
+        session: { userId: null },
+        media,
+        articles,
+        categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+        comments: [],
+        analytics: { dailyClicks: { [todayKey()]: 0 } }
+      };
+    };
+
+    const loadState = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const s = JSON.parse(raw);
+        return s?.version === 2 ? s : defaultState();
+      } catch { return defaultState(); }
+    };
+
+    const saveState = () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); };
+
+    let state = loadState();
+    // Ensure categories exist in state (migration)
+    if (!state.categories || !Array.isArray(state.categories)) {
+      state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+    }
+    // Update global variable to point to state
+    CATEGORIES = state.categories;
+    // Ensure subcategories inherit parent accent color
+    CATEGORIES.forEach(cat => {
+      if (cat.subcategories && Array.isArray(cat.subcategories)) {
+        cat.subcategories = cat.subcategories.map(sub => ({
+          ...sub,
+          accent: sub.accent || cat.accent
+        }));
+      }
+    });
+
+    // Ensure required default subcategories exist
+    const ensureSub = (catSlug, sub) => {
+      const cat = CATEGORIES.find(c => c.slug === catSlug);
+      if (!cat) return;
+      if (!Array.isArray(cat.subcategories)) cat.subcategories = [];
+      if (!cat.subcategories.find(s => s.slug === sub.slug)) {
+        cat.subcategories.push({ ...sub, accent: sub.accent || cat.accent });
+      }
+    };
+
+    ensureSub('showbiz', { slug: 'magazine', label: 'Magazine', icon: 'fas fa-book-open' });
+
+    const idx = { articlesById: new Map(), mediaById: new Map(), usersById: new Map() };
+    const rebuildIndex = () => {
+      idx.articlesById = new Map(state.articles.map(a => [a.id, a]));
+      idx.mediaById = new Map(state.media.map(m => [m.id, m]));
+      idx.usersById = new Map(state.users.map(u => [u.id, u]));
+    };
+    rebuildIndex();
+
+    const currentUser = () => state.session.userId ? idx.usersById.get(state.session.userId) : null;
+    const articleImageUrl = (a) => idx.mediaById.get(a?.mainImageId)?.dataUrl || '';
+
+    const can = {
+      viewAdmin: (u) => !!u,
+      createArticle: (u) => u && [ROLES.ADMIN, ROLES.EDITOR, ROLES.REPORTER].includes(u.role),
+      editAnyArticle: (u) => u && [ROLES.ADMIN, ROLES.EDITOR].includes(u.role),
+      publish: (u) => u && [ROLES.ADMIN, ROLES.EDITOR].includes(u.role),
+      manageUsers: (u) => u && u.role === ROLES.ADMIN,
+      moderateComments: (u) => u && [ROLES.ADMIN, ROLES.EDITOR].includes(u.role),
+      manageMedia: (u) => u && [ROLES.ADMIN, ROLES.EDITOR, ROLES.REPORTER].includes(u.role),
+    };
+
+    /********************** 
+     *  UI Components
+     **********************/
+    const badge = (text, catSlug = null) => {
+      const info = catSlug ? getCategoryInfo(catSlug) : null;
+      if (info) {
+        const accent = info.accent || (info.parentCat ? info.parentCat.accent : '#dc2626');
+        const icon = info.icon || (info.parentCat ? info.parentCat.icon : 'fa-tag');
+        return `<span class="badge-premium" style="background: linear-gradient(135deg, ${accent}20, ${accent}10); color: ${accent}; border: 1px solid ${accent}30;">
+          <i class="${icon.includes('fi') ? icon : 'fas ' + icon} mr-2 text-[10px]"></i>${escapeHtml(text)}
+        </span>`;
+      }
+      return `<span class="badge-premium bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700">${escapeHtml(text)}</span>`;
+    };
+
+    const card = (a, { compact = false } = {}) => {
+      const img = articleImageUrl(a);
+      const href = `#/artikull/${a.id}/${a.slug}`;
+      const mainCat = getCategoryInfo(a.categories?.[0]);
+      // Attempt to find a subcategory (usually the second item, or check all)
+      const subCatSlug = a.categories?.find(c => {
+         const info = getCategoryInfo(c);
+         return info && info.isSub;
+      });
+      const subCat = subCatSlug ? getCategoryInfo(subCatSlug) : null;
+
+      const accent = mainCat ? mainCat.accent : '#dc2626';
+
+      return `
+        <article class="card-premium group" style="--card-accent: ${accent};">
+          <a href="${href}" data-nav class="block">
+            <div class="relative aspect-video overflow-hidden">
+              ${img ? `<img src="${img}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />` : '<div class="w-full h-full skeleton"></div>'}
+              <div class="absolute top-4 left-4 flex gap-2 z-10">
+                ${a.featured ? `<span class="badge-premium gradient-gold text-gray-900 shadow-gold"><i class="fas fa-crown mr-1"></i>Ekskluzive</span>` : ''}
+                ${a.breaking ? `<span class="badge-premium gradient-red text-white pulse-red shadow-lg"><i class="fas fa-bolt mr-1"></i>E Fundit</span>` : ''}
+              </div>
+              ${mainCat ? `
+                <div class="absolute top-4 right-4 z-10">
+                  <span class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg backdrop-blur-sm" style="background: ${accent}; color: white;">
+                    <i class="fas ${mainCat.icon}"></i>
+                  </span>
+                </div>
+              ` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500"></div>
+              <div class="absolute bottom-0 left-0 right-0 h-1 transition-all duration-500 group-hover:h-2" style="background: linear-gradient(90deg, ${accent}, ${accent}80);"></div>
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-4">
+                ${mainCat ? `
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider" style="background: ${accent}15; color: ${accent}; border: 1px solid ${accent}25;">
+                    ${escapeHtml(mainCat.label)}
+                  </span>
+                ` : ''}
+                ${subCat ? `
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider" style="background: ${subCat.accent || accent}10; color: ${subCat.accent || accent}; border: 1px solid ${subCat.accent || accent}20;">
+                    ${escapeHtml(subCat.label)}
+                  </span>
+                ` : ''}
+              </div>
+              <h3 class="font-display font-bold text-lg leading-tight transition-colors line-clamp-2 group-hover:text-[var(--card-accent)]">${escapeHtml(a.title)}</h3>
+              <p class="mt-3 text-sm text-gray-600 line-clamp-2">${escapeHtml(a.excerpt || '')}</p>
+              <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-end text-xs text-gray-500">
+                <span class="flex items-center gap-2">
+                  <i class="fas fa-clock"></i>
+                  ${escapeHtml(fmtDateShort(a.publishedAt || a.createdAt))}
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+      `;
+    };
+
+    const miniRow = (a) => {
+      const href = `#/artikull/${a.id}/${a.slug}`;
+      const cat = getCategoryInfo(a.categories?.[0]);
+      const accent = cat ? cat.accent : '#dc2626';
+
+      return `
+        <a href="${href}" data-nav class="group flex gap-4 p-4 bg-white rounded-2xl border border-gray-100 transition-all duration-300 hover:shadow-lg hover:border-transparent" style="--row-accent: ${accent};">
+          <div class="w-28 h-20 rounded-xl overflow-hidden shrink-0 relative">
+            ${articleImageUrl(a) ? `<img src="${articleImageUrl(a)}" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />` : '<div class="w-full h-full skeleton"></div>'}
+            ${cat ? `
+              <span class="absolute bottom-1 right-1 w-6 h-6 rounded-lg flex items-center justify-center shadow-lg" style="background: ${accent};">
+                <i class="fas ${cat.icon} text-white text-[10px]"></i>
+              </span>
+            ` : ''}
+          </div>
+          <div class="min-w-0 flex-1 flex flex-col justify-center">
+            ${cat ? `
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold mb-1.5 uppercase tracking-wider" style="color: ${accent};">
+                ${escapeHtml(cat.label)}
+              </span>
+            ` : ''}
+            <div class="font-bold text-sm leading-snug line-clamp-2 transition-colors group-hover:text-[var(--row-accent)]">${escapeHtml(a.title)}</div>
+            <div class="mt-2 text-xs text-gray-400 flex items-center gap-2">
+              <i class="fas fa-clock text-[10px]"></i> ${escapeHtml(fmtDateShort(a.publishedAt || a.createdAt))}
+            </div>
+          </div>
+          <div class="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <i class="fas fa-chevron-right text-xs" style="color: ${accent};"></i>
+          </div>
+        </a>
+      `;
+    };
+
+    const sectionTitle = (title, moreHref = null, catSlug = null) => {
+      const cat = catSlug ? CATEGORIES.find(c => c.slug === catSlug) : null;
+      const icon = cat ? cat.icon : 'fa-layer-group';
+      const accent = cat ? cat.accent : '#d4af37';
+
+      return `
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-display text-2xl md:text-3xl font-black text-gray-900 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-transform hover:scale-110" style="background: linear-gradient(135deg, ${accent}, ${accent}80);">
+              <i class="fas ${icon} text-white text-lg"></i>
+            </span>
+            <span class="relative">
+              ${escapeHtml(title)}
+              <span class="absolute -bottom-2 left-0 w-16 h-1 rounded-full" style="background: linear-gradient(90deg, ${accent}, transparent);"></span>
+            </span>
+          </h2>
+          ${moreHref ? `
+            <a href="${moreHref}" data-nav class="group flex items-center gap-3 px-6 py-3 rounded-2xl font-bold text-sm transition-all hover:shadow-lg" style="background: linear-gradient(135deg, ${accent}15, ${accent}05); color: ${accent};">
+              <span>${cat ? 'Shiko të gjitha' : 'Më shumë'}</span>
+              <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </a>
+          ` : ''}
+        </div>
+      `;
+    };
+
+    /********************** 
+     *  Data Helpers
+     **********************/
+    const getPublished = () => state.articles.filter(a => a.status === STATUS.PUBLISHED).sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+    const getFeatured = () => getPublished().filter(a => a.featured).slice(0, 6);
+    const getBreaking = () => getPublished().filter(a => a.breaking).slice(0, 8);
+    const getLatest = (n = 18) => getPublished().slice(0, n);
+    const getByCategory = (slug, n = 24) => getPublished().filter(a => a.categories.includes(slug)).slice(0, n);
+
+    const findSubcategory = (slug) => {
+      for (const cat of CATEGORIES) {
+        if (cat.subcategories) {
+          const sub = cat.subcategories.find(s => s.slug === slug);
+          if (sub) return { ...sub, parentCategory: cat.slug, parentLabel: cat.label, parentCat: cat, isSub: true };
+        }
+      }
+      return null;
+    };
+
+    const getCategoryInfo = (slug) => {
+      // Try main category
+      const main = CATEGORIES.find(c => c.slug === slug);
+      if (main) return { ...main, isSub: false };
+      // Try sub category
+      return findSubcategory(slug);
+    };
+
+    const getBySubcategory = (subSlug, n = 24) => {
+      const sub = findSubcategory(subSlug);
+      if (!sub) return [];
+      return getPublished().filter(a => (a.categories || []).includes(subSlug)).slice(0, n);
+    };
+
+    const searchArticles = ({ q = '', category = 'all' }) => {
+      const query = String(q || '').trim().toLowerCase();
+      const pool = getPublished();
+      return pool.filter(a => {
+        if (category !== 'all' && !a.categories.includes(category)) return false;
+        if (!query) return true;
+        const hay = `${a.title} ${a.excerpt} ${stripHtml(a.contentHtml)} ${(a.tags || []).join(' ')} ${a.author}`.toLowerCase();
+        return hay.includes(query);
+      });
+    };
+
+    /********************** 
+     *  Views
+     **********************/
+    const renderHome = () => {
+      const featured = getFeatured();
+      const latest = getLatest(12);
+      const trending = getPublished().slice(0, 8);
+      const editors = getPublished().filter(a => a.featured || a.breaking).slice(0, 4);
+
+      // Prepare 5 items for the Hero Blocks (fallback to latest if not enough featured)
+      let heroItems = [...featured];
+      if (heroItems.length < 5) {
+        const ids = new Set(heroItems.map(x => x.id));
+        heroItems = [...heroItems, ...latest.filter(l => !ids.has(l.id))].slice(0, 5);
+      } else {
+        heroItems = heroItems.slice(0, 5);
+      }
+
+      setMeta({ title: 'Ballina — PORTALI', description: 'Lajmet e fundit në shqip' });
+
+      return `
+        <!-- Luxury Hero Blocks -->
+        <section class="mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-4 md:grid-rows-2 gap-2 h-auto md:h-[500px]">
+            ${heroItems.map((a, i) => {
+               // Find both main and sub cat info
+               const mainCatSlug = a.categories?.[0];
+               const mainCat = getCategoryInfo(mainCatSlug);
+               const subCatSlug = a.categories?.find(c => {
+                  const info = getCategoryInfo(c);
+                  return info && info.isSub;
+               });
+               const subCat = subCatSlug ? getCategoryInfo(subCatSlug) : null;
+               
+               const accent = mainCat?.accent || '#dc2626';
+               const img = articleImageUrl(a);
+               
+               let classes = '';
+               let titleClass = '';
+               let showMeta = false;
+
+               if (i === 0) {
+                 classes = 'md:col-span-2 md:row-span-2 min-h-[300px]';
+                 titleClass = 'text-2xl md:text-4xl lg:text-5xl';
+                 showMeta = true;
+               } else {
+                 classes = 'col-span-1 row-span-1 min-h-[180px]';
+                 titleClass = 'text-sm md:text-base lg:text-lg';
+               }
+
+               return `
+                 <article class="relative group rounded-2xl overflow-hidden card-premium border-0 ${classes}">
+                   <a href="#/artikull/${a.id}/${a.slug}" data-nav class="block w-full h-full relative">
+                     <!-- Image -->
+                     ${img ? 
+                       `<img src="${img}" alt="${escapeHtml(a.title)}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />` : 
+                       `<div class="absolute inset-0 bg-gray-200 skeleton"></div>`
+                     }
+                     
+                     <!-- Gradient -->
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                     
+                     <!-- Content -->
+                     <div class="absolute inset-0 p-4 md:p-6 flex flex-col justify-end items-start z-10">
+                        <div class="flex flex-wrap gap-2 mb-2 transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                          ${a.breaking ? `<span class="badge-premium gradient-red text-white !px-2 !py-0.5 !text-[9px] tracking-widest uppercase shadow-lg">E Fundit</span>` : ''}
+                          ${mainCat ? `<span class="badge-premium !px-2 !py-0.5 !text-[9px] tracking-widest uppercase shadow-lg backdrop-blur-md bg-white/20 text-white border border-white/20" style="--hover-bg: ${accent}">${escapeHtml(mainCat.label)}</span>` : ''}
+                          ${subCat ? `<span class="badge-premium !px-2 !py-0.5 !text-[9px] tracking-widest uppercase shadow-lg backdrop-blur-md bg-white/20 text-white border border-white/20">${escapeHtml(subCat.label)}</span>` : ''}
+                        </div>
+                        
+                        <h2 class="font-display font-black text-white leading-[1.1] ${titleClass} drop-shadow-lg line-clamp-3 mb-1 group-hover:text-amber-400 transition-colors">
+                          ${escapeHtml(a.title)}
+                        </h2>
+
+                        ${showMeta ? `
+                          <p class="text-gray-300 text-xs md:text-sm line-clamp-2 mt-2 mb-3 opacity-90 hidden md:block">${escapeHtml(a.excerpt)}</p>
+                          <div class="text-white/60 text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hidden md:flex">
+                             <span>${escapeHtml(fmtDateShort(a.publishedAt))}</span>
+                          </div>
+                        ` : ''}
+                     </div>
+                   </a>
+                 </article>
+               `;
+            }).join('')}
+          </div>
+        </section>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Editors Picks (Compact) -->
+            <section>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-black text-gray-900 flex items-center gap-2">
+                   <i class="fas fa-star text-amber-500"></i> Zgjedhjet e Redaksisë
+                </h3>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${editors.map(a => card(a, { compact: true })).join('')}
+              </div>
+            </section>
+            
+            <!-- Ad Space Mid -->
+            <div id="adHomeMid" class="no-print hidden"></div>
+
+            <!-- Categories Loop (Compact & Luxury) -->
+            ${CATEGORIES.map(cat => {
+               const items = getByCategory(cat.slug, 5);
+               if (!items.length) return '';
+               
+               return `
+                 <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100/60 relative overflow-hidden group">
+                   <!-- Decorative background hint -->
+                   <div class="absolute top-0 right-0 w-32 h-32 opacity-5 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" style="background: ${cat.accent}"></div>
+                   
+                   <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-50">
+                     <h2 class="font-display text-lg font-black flex items-center gap-2" style="color: ${cat.accent}">
+                       <span class="w-6 h-6 rounded-md flex items-center justify-center text-white text-[10px] shadow-sm" style="background: ${cat.accent}">
+                         <i class="fas ${cat.icon}"></i>
+                       </span>
+                       ${escapeHtml(cat.label)}
+                     </h2>
+                     <a href="#/kategoria/${cat.slug}" data-nav class="text-[10px] font-bold uppercase tracking-widest hover:underline opacity-60 hover:opacity-100 transition-opacity" style="color: ${cat.accent}">
+                       Të gjitha <i class="fas fa-chevron-right ml-1 text-[9px]"></i>
+                     </a>
+                   </div>
+                   
+                   <div class="grid md:grid-cols-2 gap-5">
+                     <!-- Main Article (Left) -->
+                     <div class="relative group/main">
+                       <a href="#/artikull/${items[0].id}/${items[0].slug}" data-nav class="block h-full">
+                         <div class="aspect-video w-full rounded-xl overflow-hidden mb-3 relative">
+                           <img src="${articleImageUrl(items[0])}" class="w-full h-full object-cover transition-transform duration-700 group-hover/main:scale-105" loading="lazy">
+                           <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover/main:opacity-100 transition-opacity duration-300"></div>
+                           <div class="absolute bottom-2 left-2 right-2 p-2 hidden group-hover/main:block">
+                             <span class="text-white text-[10px] font-bold bg-black/50 backdrop-blur px-2 py-1 rounded-lg">Lexo më shumë</span>
+                           </div>
+                         </div>
+                         <h3 class="font-bold text-base leading-tight group-hover/main:text-[var(--acc)] transition-colors line-clamp-2" style="--acc: ${cat.accent}">
+                           ${escapeHtml(items[0].title)}
+                         </h3>
+                         <p class="mt-1.5 text-xs text-gray-500 line-clamp-2">${escapeHtml(items[0].excerpt)}</p>
+                       </a>
+                     </div>
+                     
+                     <!-- Side List (Right) -->
+                     <div class="flex flex-col gap-3 justify-between">
+                       ${items.slice(1, 5).map(a => `
+                         <a href="#/artikull/${a.id}/${a.slug}" data-nav class="flex gap-3 group/item items-start">
+                           <div class="w-20 h-14 rounded-lg overflow-hidden shrink-0 bg-gray-100 relative border border-gray-100">
+                             <img src="${articleImageUrl(a)}" class="w-full h-full object-cover opacity-90 group-hover/item:opacity-100 transition-opacity" loading="lazy">
+                           </div>
+                           <div class="min-w-0 py-0.5">
+                             <h4 class="text-xs font-bold leading-snug line-clamp-2 group-hover/item:text-[var(--acc)] transition-colors" style="--acc: ${cat.accent}">
+                               ${escapeHtml(a.title)}
+                             </h4>
+                             <div class="text-[9px] text-gray-400 mt-1 flex items-center gap-1">
+                               <i class="far fa-clock"></i> ${escapeHtml(fmtDateShort(a.publishedAt))}
+                             </div>
+                           </div>
+                         </a>
+                       `).join('')}
+                     </div>
+                   </div>
+                 </section>
+               `;
+            }).join('\n')}
+
+          </div>
+
+          <aside class="lg:col-span-4 space-y-6">
+            <!-- Sidebar: Latest List -->
+            <div class="card-premium overflow-hidden sticky top-24">
+              <div class="p-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white flex items-center justify-between">
+                <h3 class="font-display font-bold text-base flex items-center gap-2 text-gray-800">
+                  <i class="far fa-clock text-amber-500"></i> Në Kohë Reale
+                </h3>
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              </div>
+              <div class="max-h-[600px] overflow-y-auto pr-1 custom-scrollbar">
+                <div class="divide-y divide-gray-50">
+                  ${latest.map(a => {
+                    const main = getCategoryInfo(a.categories?.[0]);
+                    const subSlug = a.categories?.find(c => {
+                      const info = getCategoryInfo(c);
+                      return info && info.isSub;
+                    });
+                    const sub = subSlug ? getCategoryInfo(subSlug) : null;
+                    const label = main ? main.label : 'Lajme';
+                    const subLabel = sub ? ` • ${sub.label}` : '';
+                    return `
+                    <a href="#/artikull/${a.id}/${a.slug}" data-nav class="block p-3 hover:bg-gray-50 transition-colors group">
+                      <div class="flex gap-3">
+                         <div class="flex-shrink-0 text-[10px] font-bold text-gray-400 w-10 pt-1 text-right">
+                           ${escapeHtml(new Date(a.publishedAt || a.createdAt).toLocaleTimeString('sq-AL', {hour: '2-digit', minute:'2-digit'}))}
+                         </div>
+                         <div>
+                           <div class="text-[9px] font-bold uppercase tracking-widest mb-0.5 text-amber-600">${escapeHtml(label + subLabel)}</div>
+                           <h4 class="font-bold text-xs leading-snug group-hover:text-amber-600 transition-colors line-clamp-2">${escapeHtml(a.title)}</h4>
+                         </div>
+                      </div>
+                    </a>
+                  `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Ad Side -->
+            <div id="adHomeSide" class="no-print hidden"></div>
+
+            <!-- Trending Widget -->
+            <div class="card-premium overflow-hidden">
+              <div class="p-4 border-b border-gray-100 bg-gradient-to-r from-orange-50 to-amber-50">
+                <h3 class="font-display font-bold text-base flex items-center gap-2">
+                  <i class="fas fa-fire text-orange-500"></i> Trend
+                </h3>
+              </div>
+              <div class="divide-y divide-gray-50">
+                ${trending.map((a, i) => `
+                  <a href="#/artikull/${a.id}/${a.slug}" data-nav class="flex gap-3 p-3 hover:bg-white transition-colors items-center group">
+                    <span class="text-2xl font-black text-gray-200 group-hover:text-orange-400 transition-colors italic w-6 text-center">${i + 1}</span>
+                    <div class="min-w-0">
+                      <div class="font-bold text-xs line-clamp-2 group-hover:text-orange-600 transition-colors">${escapeHtml(a.title)}</div>
+                      <div class="text-[9px] text-gray-400 mt-0.5"><i class="fas fa-eye mr-1"></i>${niceNumber(a.views)}</div>
+                    </div>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+            
+            <!-- Ad Sidebar -->
+            <div id="adSidebar" class="no-print hidden"></div>
+          </aside>
+        </div>
+      `;
+    };
+
+    const renderCategory = (slug) => {
+      const cat = CATEGORIES.find(c => c.slug === slug);
+      if (!cat) return `<div class="text-center py-20"><h2 class="text-2xl font-bold">Kategoria nuk u gjet</h2></div>`;
+
+      const items = getByCategory(slug, 30);
+      setMeta({ title: `${cat.label} — PORTALI`, description: `Lajme nga rubrika ${cat.label}` });
+
+      return `
+        <div class="mb-8">
+          <div class="rounded-3xl bg-gradient-to-br ${cat.bgFrom} ${cat.bgTo} p-8 shadow-luxury">
+            <div class="flex items-center gap-6">
+              <div class="w-20 h-20 rounded-2xl bg-white shadow-lg flex items-center justify-center">
+                <i class="fas ${cat.icon} text-4xl" style="color: ${cat.accent}"></i>
+              </div>
+              <div>
+                <h1 class="font-display text-4xl font-black ${cat.text}">${escapeHtml(cat.label)}</h1>
+                <p class="text-gray-600 mt-2">${items.length} artikuj në këtë rubrikë</p>
+              </div>
+            </div>
+          </div>
+          ${cat.subcategories ? `
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              ${cat.subcategories.map(sub => `
+                <a href="#/nenkategoria/${sub.slug}" data-nav class="flex items-center gap-2 p-3 bg-white rounded-xl border hover:shadow-lg transition-all group" style="border-color: ${cat.accent}30;">
+                  <span class="${sub.icon} group-hover:scale-110 transition-transform" style="color: ${cat.accent};"></span>
+                  <span class="font-semibold text-sm" style="color: ${cat.accent};">${escapeHtml(sub.label)}</span>
+                </a>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-8">
+            <div class="grid md:grid-cols-2 gap-6">
+              ${items.length ? items.map(a => card(a)).join('') : '<p class="text-gray-500">Nuk ka artikuj në këtë kategori.</p>'}
+            </div>
+          </div>
+          <aside class="lg:col-span-4 space-y-6">
+            <div id="adSidebarTall" class="no-print card-premium p-6 text-center">
+              <div class="border-2 border-dashed border-gray-300 rounded-xl p-6">
+                <div class="text-gray-400 flex items-center justify-center gap-2"><i class="fas fa-ad"></i> <span id="adSidebarTallLabel">Reklamë (300x600)</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+    };
+
+    const renderSubcategory = (slug) => {
+      const sub = findSubcategory(slug);
+      if (!sub) return `<div class="text-center py-20"><h2 class="text-2xl font-bold">Nënkategoria nuk u gjet</h2></div>`;
+
+      const items = getBySubcategory(slug, 30);
+      const accent = sub.parentCat?.accent || '#dc2626';
+      setMeta({ title: `${sub.label} — PORTALI`, description: `Lajme nga ${sub.label}` });
+
+      return `
+        <div class="mb-8">
+          <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+            <a href="#/" data-nav class="hover:text-[${accent}]">Ballina</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="#/kategoria/${sub.parentCategory}" data-nav class="hover:text-[${accent}]">${escapeHtml(sub.parentLabel)}</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="font-semibold" style="color: ${accent};">${escapeHtml(sub.label)}</span>
+          </div>
+          <div class="rounded-3xl p-8 shadow-luxury" style="background: linear-gradient(135deg, ${accent}12, ${accent}05);">
+            <div class="flex items-center gap-6">
+              <div class="w-20 h-20 rounded-2xl bg-white shadow-lg flex items-center justify-center">
+                <span class="${sub.icon} text-4xl" style="color: ${accent};"></span>
+              </div>
+              <div>
+                <h1 class="font-display text-4xl font-black" style="color: ${accent};">${escapeHtml(sub.label)}</h1>
+                <p class="text-gray-600 mt-2">${items.length} artikuj • Pjesë e ${escapeHtml(sub.parentLabel)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          ${items.length ? items.map(a => card(a)).join('') : '<p class="text-gray-500">Nuk ka artikuj në këtë nënkategori.</p>'}
+        </div>
+      `;
+    };
+
+    const renderArticle = (id) => {
+      const a = idx.articlesById.get(id);
+      if (!a || a.status !== STATUS.PUBLISHED) return `<div class="text-center py-20"><h2 class="text-2xl font-bold">Artikulli nuk u gjet</h2></div>`;
+
+      // Increment views
+      a.views = (a.views || 0) + 1;
+      const k = todayKey();
+      if (!a.viewLogByDay) a.viewLogByDay = {};
+      a.viewLogByDay[k] = (Number(a.viewLogByDay[k]) || 0) + 1;
+      saveState();
+
+      // Resolve categories
+      const cats = (a.categories || []).map(slug => getCategoryInfo(slug)).filter(Boolean);
+      const img = articleImageUrl(a);
+      const yt = a.videoUrl ? parseYouTubeId(a.videoUrl) : null;
+      const url = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent(a.title);
+
+      // Related articles
+      const pool = getPublished().filter(x => x.id !== a.id);
+      const related = pool
+        .map(x => {
+          const tagOverlap = (x.tags || []).filter(t => (a.tags || []).includes(t)).length;
+          const catOverlap = x.categories.filter(c => a.categories.includes(c)).length;
+          return { x, score: tagOverlap * 3 + catOverlap * 2 + (x.breaking ? 1 : 0) };
+        })
+        .sort((p, q) => q.score - p.score)
+        .slice(0, 6)
+        .map(z => z.x);
+
+      setMeta({ title: a.title, description: a.excerpt || '', ogImage: img });
+
+      return `
+        <article class="mb-8 relative group">
+           <!-- Sticky Share (Desktop) -->
+           <div class="hidden lg:flex flex-col gap-3 absolute left-[-60px] top-40 z-10">
+             <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" class="w-10 h-10 rounded-full bg-white shadow-premium flex items-center justify-center text-blue-600 hover:scale-110 transition-transform" title="Shpërndaje në Facebook"><i class="fab fa-facebook-f"></i></a>
+             <a href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" class="w-10 h-10 rounded-full bg-white shadow-premium flex items-center justify-center text-sky-500 hover:scale-110 transition-transform" title="Shpërndaje në Twitter"><i class="fab fa-twitter"></i></a>
+             <a href="https://api.whatsapp.com/send?text=${title} ${url}" target="_blank" class="w-10 h-10 rounded-full bg-white shadow-premium flex items-center justify-center text-green-500 hover:scale-110 transition-transform" title="Shpërndaje në WhatsApp"><i class="fab fa-whatsapp"></i></a>
+             <button onclick="navigator.clipboard.writeText(window.location.href); toast('Linku u kopjua', 'success')" class="w-10 h-10 rounded-full bg-white shadow-premium flex items-center justify-center text-gray-600 hover:scale-110 transition-transform" title="Kopjo Linkun"><i class="fas fa-link"></i></button>
+           </div>
+
+          <div class="card-premium overflow-hidden bg-white">
+            ${img ? `
+              <div class="relative h-[300px] md:h-[500px]">
+                <img src="${img}" alt="" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a2e] via-[#1a1a2e]/60 to-transparent"></div>
+                
+                <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                  <div class="max-w-4xl mx-auto">
+                    <div class="flex flex-wrap gap-3 mb-4 animate-fade-in-up">
+                       ${a.breaking ? `<span class="px-3 py-1 rounded-full bg-red-600/90 text-white text-[10px] font-black uppercase tracking-widest backdrop-blur-sm border border-red-500/50 shadow-[0_0_15px_rgba(220,38,38,0.5)]">E Fundit</span>` : ''}
+                       ${a.featured ? `<span class="px-3 py-1 rounded-full bg-amber-500/90 text-gray-900 text-[10px] font-black uppercase tracking-widest backdrop-blur-sm border border-amber-400/50">Ekskluzive</span>` : ''}
+                       ${cats.map(c => `<span class="px-3 py-1 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors">${escapeHtml(c.label)}</span>`).join('')}
+                    </div>
+                    
+                    <h1 class="font-display text-2xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6 drop-shadow-2xl">
+                      ${escapeHtml(a.title)}
+                    </h1>
+
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-white/10 pt-6">
+                      <div class="text-white/60 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                        <i class="fas fa-clock"></i>
+                        <span>${escapeHtml(fmtDate(a.publishedAt || a.createdAt))}</span>
+                      </div>
+
+                      <!-- Mobile Share -->
+                      <div class="flex lg:hidden gap-3">
+                         <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-blue-600 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                         <a href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-sky-500 transition-colors"><i class="fab fa-twitter"></i></a>
+                         <a href="https://api.whatsapp.com/send?text=${title} ${url}" target="_blank" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-green-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="p-8 bg-gradient-to-br from-gray-50 to-white border-b border-gray-100">
+                <div class="flex flex-wrap gap-2 mb-4">
+                  ${a.breaking ? badge('E Fundit', 'red') : ''}
+                  ${cats.map(c => badge(c.label, c.slug)).join('')}
+                </div>
+                <h1 class="font-display text-4xl font-black leading-tight mb-4 text-gray-900">${escapeHtml(a.title)}</h1>
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <i class="fas fa-clock"></i> ${escapeHtml(fmtDate(a.publishedAt || a.createdAt))}
+                </div>
+              </div>
+            `}
+
+            <div class="max-w-4xl mx-auto">
+                <div class="p-6 md:p-10">
+                  ${a.excerpt ? `
+                  <p class="text-xl md:text-2xl text-gray-600 font-display italic leading-relaxed mb-8 pl-6 border-l-4 border-amber-400">
+                    ${escapeHtml(a.excerpt)}
+                  </p>
+                  ` : ''}
+
+                  <div class="prose prose-lg prose-slate max-w-none 
+                    prose-headings:font-display prose-headings:font-bold prose-headings:text-[#1a1a2e]
+                    prose-a:text-amber-600 prose-a:no-underline hover:prose-a:text-amber-700
+                    prose-img:rounded-2xl prose-img:shadow-luxury
+                    first-letter:text-5xl first-letter:font-display first-letter:font-bold first-letter:text-gray-900 first-letter:float-left first-letter:mr-3 first-letter:mt-[-4px]">
+                    ${a.contentHtml}
+                  </div>
+                </div>
+
+                ${yt ? `
+                  <div class="px-6 md:px-10 pb-6">
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-lg">
+                      <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${escapeHtml(yt)}" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div id="adArticleInline" class="no-print hidden px-6 md:px-10 mb-8"></div>
+
+                <div class="px-6 md:px-10 pb-10">
+                   <div class="flex items-center gap-4 py-6 border-t border-gray-100">
+                      <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Tags:</span>
+                      <div class="flex flex-wrap gap-2">
+                        ${(a.tags || []).map(t => `<span class="px-3 py-1 rounded-full bg-gray-50 text-gray-600 text-xs font-bold border border-gray-100 hover:border-amber-400 hover:text-amber-600 transition-colors cursor-pointer">#${escapeHtml(t)}</span>`).join('')}
+                      </div>
+                   </div>
+                   
+                   <!-- Bottom Share Bar -->
+                   <div class="bg-gray-50 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                      <div class="font-display font-bold text-gray-900">Shpërndaje këtë lajm</div>
+                      <div class="flex gap-3">
+                         <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" class="btn-premium !py-2 !px-6 !bg-blue-600 hover:!bg-blue-700 !shadow-none"><i class="fab fa-facebook-f mr-2"></i>Facebook</a>
+                         <a href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" class="btn-premium !py-2 !px-4 !bg-sky-500 hover:!bg-sky-600 !shadow-none"><i class="fab fa-twitter"></i></a>
+                         <a href="https://api.whatsapp.com/send?text=${title} ${url}" target="_blank" class="btn-premium !py-2 !px-4 !bg-green-500 hover:!bg-green-600 !shadow-none"><i class="fab fa-whatsapp"></i></a>
+                      </div>
+                   </div>
+                </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card-premium overflow-hidden">
+            <div class="p-5 border-b border-gray-100">
+              <h3 class="font-display font-bold text-lg">Lajme të Ngjashme</h3>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${related.length ? related.map(a => miniRow(a)).join('') : '<p class="p-4 text-gray-500">Nuk ka lajme të ngjashme.</p>'}
+            </div>
+          </div>
+          <div id="adSidebar" class="no-print hidden"></div>
+        </aside>
+      `;
+    };
+
+    const renderSearch = (query) => {
+      const q = query.get('q') || '';
+      const category = query.get('category') || 'all';
+      const results = searchArticles({ q, category });
+
+      setMeta({ title: 'Kërkim — PORTALI', description: 'Kërko lajme në portal' });
+
+      return `
+        <div class="card-premium p-6 mb-6">
+          <form id="searchForm" class="grid sm:grid-cols-3 gap-4">
+            <input name="q" class="search-premium sm:col-span-2" value="${escapeHtml(q)}" placeholder="Kërko lajme..." />
+            <select name="category" class="search-premium">
+              <option value="all" ${category === 'all' ? 'selected' : ''}>Të gjitha rubrikat</option>
+              ${CATEGORIES.map(c => `<option value="${c.slug}" ${category === c.slug ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+            </select>
+            <button type="submit" class="btn-premium sm:col-span-3"><i class="fas fa-search mr-2"></i>Kërko</button>
+          </form>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${results.length ? results.map(a => card(a, { compact: true })).join('') : '<p class="text-gray-500 col-span-full">Nuk u gjetën rezultate.</p>'}
+        </div>
+      `;
+    };
+
+    const renderAdmin = (query) => {
+      const u = currentUser();
+      if (!u) {
+        return `
+          <div class="max-w-sm mx-auto mt-12 card-premium p-8 text-center">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl flex items-center justify-center mb-6 shadow-xl">
+              <i class="fas fa-lock text-2xl text-amber-500"></i>
+            </div>
+            <h1 class="font-display text-2xl font-bold text-gray-900 mb-2">Admin Panel</h1>
+            <p class="text-xs text-gray-500 mb-6">Qasje e kufizuar për stafin.</p>
+            <div class="bg-gray-50 rounded-xl p-4 mb-6 text-left border border-gray-100">
+              <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Kredenciale Demo</div>
+              <ul class="text-xs space-y-2 text-gray-600 font-mono">
+                <li class="flex justify-between"><span>admin</span> <span class="text-gray-400">admin123</span></li>
+                <li class="flex justify-between"><span>redaktor</span> <span class="text-gray-400">redaktor123</span></li>
+              </ul>
+            </div>
+            <button id="btnOpenLogin" class="btn-premium w-full justify-center !py-2.5 !text-sm shadow-lg hover:shadow-xl"><i class="fas fa-key mr-2"></i>Identifikohu</button>
+          </div>
+        `;
+      }
+
+      const adminTabs = ['artikuj', 'kategori', 'media', 'komente', 'statistika', 'cilësime'];
+      const allowedTabs = u.role === ROLES.ADMIN ? adminTabs : ['artikuj'];
+      let tab = query.get('tab') || 'artikuj';
+      if (!allowedTabs.includes(tab)) tab = 'artikuj';
+      const articles = [...state.articles].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const filterCat = query.get('cat') || 'all';
+      const filteredArticles = filterCat === 'all' ? articles : articles.filter(a => (a.categories || []).includes(filterCat));
+
+      // Content Switching
+      let content = '';
+
+      if (tab === 'artikuj') {
+        content = `
+          <div class="card-premium overflow-hidden min-h-[500px]">
+            <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+              <div class="flex items-center gap-3">
+                <h3 class="font-bold text-sm text-gray-700">Menaxhimi i Artikujve</h3>
+                <span class="text-[10px] font-bold text-gray-400">${filteredArticles.length} artikuj</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="relative">
+                  <i class="fas fa-filter absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                  <select id="adminCategoryFilter" class="search-premium !py-1.5 !pl-8 !text-[11px]">
+                    <option value="all" ${filterCat === 'all' ? 'selected' : ''}>Të gjitha</option>
+                    ${CATEGORIES.map(c => `<option value="${c.slug}" ${filterCat === c.slug ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+                  </select>
+                </div>
+                <button id="btnNewArticle" class="btn-premium !py-1.5 !px-4 !text-xs"><i class="fas fa-plus mr-1"></i> Krijo</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-gray-50 text-gray-500 font-medium uppercase tracking-wider">
+                  <tr>
+                    <th class="px-5 py-3">Titulli</th>
+                    <th class="px-5 py-3">Statusi</th>
+                    <th class="px-5 py-3 text-right">Veprime</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  ${filteredArticles.map(a => `
+                    <tr class="hover:bg-gray-50/80 transition-colors group">
+                      <td class="px-5 py-3">
+                        <div class="font-bold text-gray-900 truncate max-w-md" title="${escapeHtml(a.title)}">${escapeHtml(a.title)}</div>
+                        <div class="flex items-center gap-2 mt-1 text-[10px] text-gray-400">
+                          <span><i class="far fa-calendar mr-1"></i>${escapeHtml(fmtDateShort(a.updatedAt))}</span>
+                          ${a.categories.map(c => `<span class="text-amber-600">• ${c}</span>`).join('')}
+                        </div>
+                      </td>
+                      <td class="px-5 py-3">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[10px] font-bold border ${a.status === STATUS.PUBLISHED ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-gray-50 text-gray-600 border-gray-200'}">
+                          <span class="w-1.5 h-1.5 rounded-full ${a.status === STATUS.PUBLISHED ? 'bg-emerald-500' : 'bg-gray-400'}"></span>
+                          ${escapeHtml(a.status)}
+                        </span>
+                        ${a.breaking ? `<span class="ml-1 text-[10px] text-red-600" title="Breaking"><i class="fas fa-bolt"></i></span>` : ''}
+                        ${a.featured ? `<span class="ml-1 text-[10px] text-amber-500" title="Featured"><i class="fas fa-crown"></i></span>` : ''}
+                      </td>
+                      <td class="px-5 py-3 text-right">
+                        <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <a href="#/artikull/${a.id}/${a.slug}" data-nav class="w-7 h-7 flex items-center justify-center rounded bg-gray-100 text-gray-500 hover:bg-white hover:text-amber-600 hover:shadow-sm border border-transparent hover:border-gray-200 transition-all" title="Shiko">
+                            <i class="fas fa-eye"></i>
+                          </a>
+                          ${can.editAnyArticle(u) ? `
+                            <button class="btnEditArticle w-7 h-7 flex items-center justify-center rounded bg-gray-900 text-white hover:bg-amber-500 hover:shadow-md transition-all" data-id="${a.id}" title="Edito">
+                              <i class="fas fa-pen"></i>
+                            </button>
+                          ` : ''}
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'kategori') {
+        content = `
+          <div class="card-premium overflow-hidden">
+            <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+              <h3 class="font-bold text-sm text-gray-700">Menaxhimi i Rubrikave</h3>
+              <button id="btnNewCategory" class="btn-premium !py-1.5 !px-4 !text-xs"><i class="fas fa-plus mr-1"></i> Krijo</button>
+            </div>
+            <div class="p-5 grid gap-4">
+              ${state.categories.map(c => `
+                <div class="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-all">
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white" style="background: ${c.accent}">
+                      <i class="fas ${c.icon}"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-sm">${escapeHtml(c.label)}</h4>
+                      <div class="text-[10px] text-gray-400">/${escapeHtml(c.slug)} • ${(c.subcategories || []).length} nën-rubrika</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button class="btnEditCategory px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-600 hover:text-amber-600 transition-colors text-[10px] font-bold uppercase tracking-wider" data-slug="${c.slug}">
+                      <i class="fas fa-pen mr-1"></i> Edito
+                    </button>
+                    <button class="btnSubCategory px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-600 hover:text-blue-600 transition-colors text-[10px] font-bold uppercase tracking-wider" data-slug="${c.slug}">
+                      <i class="fas fa-network-wired mr-1"></i> Nën-rubrika
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        setTimeout(() => {
+          $('#btnNewCategory').addEventListener('click', () => openCategoryEditor());
+          $$('.btnEditCategory').forEach(btn => btn.addEventListener('click', () => openCategoryEditor(btn.dataset.slug)));
+          $$('.btnSubCategory').forEach(btn => btn.addEventListener('click', () => openSubCategoryEditor(btn.dataset.slug)));
+        }, 0);
+      } else if (tab === 'media') {
+        content = `
+          <div class="card-premium overflow-hidden">
+            <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+              <h3 class="font-bold text-sm text-gray-700">Biblioteka e Medias</h3>
+              <label class="btn-premium !py-1.5 !px-4 !text-xs cursor-pointer">
+                <i class="fas fa-cloud-upload-alt mr-1"></i> Ngarko
+                <input type="file" id="uploadMediaInput" class="hidden" accept="image/*" />
+              </label>
+            </div>
+            <div class="p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              ${state.media.map(m => `
+                <div class="group relative aspect-square rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+                  <img src="${m.dataUrl}" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover transition-transform group-hover:scale-110" />
+                  <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-2 text-white">
+                    <div class="text-[10px] font-bold truncate">${escapeHtml(m.title)}</div>
+                    <div class="text-[9px] text-gray-300">${escapeHtml(fmtDateShort(m.createdAt))}</div>
+                  </div>
+                  <button class="btnDeleteMedia absolute top-2 right-2 w-6 h-6 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:bg-red-700" data-id="${m.id}" title="Fshije">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'statistika') {
+        const totalViews = state.articles.reduce((acc, a) => acc + (a.views || 0), 0);
+        const popular = [...state.articles].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+        content = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="card-premium p-4 bg-gradient-to-br from-indigo-500 to-indigo-600 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Totali i Artikujve</div>
+                <div class="text-3xl font-black mt-1">${state.articles.length}</div>
+                <i class="fas fa-newspaper absolute top-4 right-4 opacity-20 text-2xl"></i>
+              </div>
+              <div class="card-premium p-4 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Lexime Totale</div>
+                <div class="text-3xl font-black mt-1">${niceNumber(totalViews)}</div>
+                <i class="fas fa-chart-line absolute top-4 right-4 opacity-20 text-2xl"></i>
+              </div>
+              <div class="card-premium p-4 bg-gradient-to-br from-amber-500 to-amber-600 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Media</div>
+                <div class="text-3xl font-black mt-1">${state.media.length}</div>
+                <i class="fas fa-images absolute top-4 right-4 opacity-20 text-2xl"></i>
+              </div>
+              <div class="card-premium p-4 bg-gradient-to-br from-rose-500 to-rose-600 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Përdorues</div>
+                <div class="text-3xl font-black mt-1">${state.users.length}</div>
+                <i class="fas fa-users absolute top-4 right-4 opacity-20 text-2xl"></i>
+              </div>
+            </div>
+
+            <div class="card-premium overflow-hidden">
+              <div class="px-5 py-3 border-b border-gray-100 bg-gray-50/50">
+                <h3 class="font-bold text-sm text-gray-700">Artikujt më të lexuar</h3>
+              </div>
+              <div class="divide-y divide-gray-100">
+                ${popular.map((a, i) => `
+                  <div class="p-4 flex items-center gap-4">
+                    <span class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500">${i + 1}</span>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-sm font-bold truncate">${escapeHtml(a.title)}</div>
+                      <div class="text-[10px] text-gray-400">${escapeHtml(fmtDateShort(a.publishedAt || a.createdAt))}</div>
+                    </div>
+                    <div class="text-sm font-bold text-indigo-600">${niceNumber(a.views)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'komente') {
+        content = `
+          <div class="card-premium overflow-hidden min-h-[400px]">
+             <div class="px-5 py-3 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="font-bold text-sm text-gray-700">Komente të Fundit</h3>
+                <span class="text-xs text-gray-400">${state.comments.length} komente</span>
+             </div>
+             ${state.comments.length === 0 ? `
+               <div class="flex flex-col items-center justify-center p-12 text-gray-300">
+                 <i class="far fa-comments text-4xl mb-3"></i>
+                 <p class="text-sm">Nuk ka komente për të shfaqur.</p>
+               </div>
+             ` : `
+               <div class="divide-y divide-gray-100">
+                 ${state.comments.map(c => `
+                   <div class="p-4">
+                     <div class="flex justify-between">
+                       <span class="font-bold text-sm">${escapeHtml(c.author)}</span>
+                       <span class="text-xs text-gray-400">${escapeHtml(fmtDateShort(c.createdAt))}</span>
+                     </div>
+                     <p class="text-sm text-gray-600 mt-1">${escapeHtml(c.text)}</p>
+                   </div>
+                 `).join('')}
+               </div>
+             `}
+          </div>
+        `;
+      } else if (tab === 'cilësime') {
+        const renderAdControl = (key, label, dim) => {
+          const slot = state.settings.adSlots?.[key] || {};
+          const isObj = typeof slot === 'object';
+          const type = isObj ? slot.type || 'text' : 'text';
+          const value = isObj ? slot.value : slot;
+          const url = isObj ? slot.url : '';
+
+          return `
+            <div class="card-premium p-4 border border-gray-100">
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">${escapeHtml(label)} (${dim})</label>
+                <div class="flex bg-gray-100 rounded-lg p-1">
+                  <label class="cursor-pointer px-3 py-1 rounded-md text-xs font-bold transition-all ${type === 'text' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'}">
+                    <input type="radio" name="ad_${key}_type" value="text" class="sr-only ad-type-toggle" data-key="${key}" ${type === 'text' ? 'checked' : ''}> Tekst
+                  </label>
+                  <label class="cursor-pointer px-3 py-1 rounded-md text-xs font-bold transition-all ${type === 'image' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'}">
+                    <input type="radio" name="ad_${key}_type" value="image" class="sr-only ad-type-toggle" data-key="${key}" ${type === 'image' ? 'checked' : ''}> Imazh
+                  </label>
+                </div>
+              </div>
+              
+              <div id="ad_${key}_text_wrap" class="${type === 'text' ? '' : 'hidden'}">
+                <input name="ad_${key}_text" class="search-premium w-full !py-2 !text-sm" value="${type === 'text' ? escapeHtml(value) : ''}" placeholder="Teksti i reklamës..." />
+              </div>
+
+              <div id="ad_${key}_image_wrap" class="${type === 'image' ? '' : 'hidden'} space-y-3">
+                <select name="ad_${key}_image" class="search-premium w-full !py-2 !text-sm">
+                  <option value="">-- Zgjidh Imazh --</option>
+                  ${state.media.map(m => `<option value="${m.id}" ${type === 'image' && value === m.id ? 'selected' : ''}>${escapeHtml(m.title)}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="mt-3">
+                <label class="text-[10px] font-bold text-gray-400 uppercase">Linku i destinacionit</label>
+                <div class="relative">
+                  <i class="fas fa-link absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                  <input name="ad_${key}_url" class="search-premium w-full !py-2 !pl-8 !text-sm" value="${escapeHtml(url)}" placeholder="https://..." />
+                </div>
+              </div>
+            </div>
+          `;
+        };
+
+        content = `
+          <div class="card-premium overflow-hidden max-w-3xl mx-auto">
+            <div class="px-5 py-3 border-b border-gray-100 bg-gray-50/50">
+              <h3 class="font-bold text-sm text-gray-700">Cilësimet e Portalit & Reklamat</h3>
+            </div>
+            <form id="settingsForm" class="p-6 space-y-8">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Emri i Portalit</label>
+                  <input name="siteName" class="search-premium w-full !py-2 !text-sm" value="${escapeHtml(state.settings.siteName)}" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Përshkrimi (Tagline)</label>
+                  <input name="siteTagline" class="search-premium w-full !py-2 !text-sm" value="${escapeHtml(state.settings.siteTagline)}" />
+                </div>
+              </div>
+
+              <div class="border-t border-gray-100 pt-6">
+                <div class="flex items-center justify-between mb-6">
+                  <h4 class="font-display font-bold text-lg">Menaxhimi i Reklamave</h4>
+                  <label class="flex items-center gap-3 cursor-pointer">
+                     <div class="relative flex items-center">
+                       <input type="checkbox" name="adsEnabled" class="peer sr-only" ${state.settings.adsEnabled ? 'checked' : ''}>
+                       <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                     </div>
+                     <span class="text-sm font-bold text-gray-700">Aktivizo</span>
+                  </label>
+                </div>
+
+                <div class="space-y-4">
+                  ${renderAdControl('top', 'Reklama Kryesore (Top)', '970x90')}
+                  ${renderAdControl('homeMid', 'Reklama në Mes (Ballina)', '970x90')}
+                  ${renderAdControl('articleInline', 'Reklama Brenda Artikullit', '728x90')}
+                  ${renderAdControl('footerWide', 'Reklama Poshtë (Footer)', '970x90')}
+                  <div class="grid md:grid-cols-2 gap-4">
+                    ${renderAdControl('sidebar', 'Reklama Anësore', '300x250')}
+                    ${renderAdControl('homeSide', 'Reklama Anësore (Ballina)', '300x250')}
+                  </div>
+                  ${renderAdControl('sidebarTall', 'Reklama e Gjatë', '300x600')}
+                </div>
+              </div>
+
+              <div class="pt-4 flex justify-end border-t border-gray-100">
+                <button type="submit" class="btn-premium px-8"><i class="fas fa-save mr-2"></i>Ruaj Të Gjitha</button>
+              </div>
+            </form>
+          </div>
+        `;
+        
+        // Add listener for local toggles after render
+        setTimeout(() => {
+          document.querySelectorAll('.ad-type-toggle').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+              const key = e.target.dataset.key;
+              const val = e.target.value;
+              const textWrap = document.getElementById(`ad_${key}_text_wrap`);
+              const imgWrap = document.getElementById(`ad_${key}_image_wrap`);
+              if (val === 'text') {
+                textWrap.classList.remove('hidden');
+                imgWrap.classList.add('hidden');
+              } else {
+                textWrap.classList.add('hidden');
+                imgWrap.classList.remove('hidden');
+              }
+              // Update visual toggle state
+              e.target.closest('.flex').querySelectorAll('label').forEach(l => l.classList.replace('bg-white', 'text-gray-500'));
+              e.target.closest('.flex').querySelectorAll('label').forEach(l => l.classList.replace('shadow-sm', 'text-gray-500'));
+              e.target.closest('.flex').querySelectorAll('label').forEach(l => l.classList.remove('text-gray-900'));
+              
+              e.target.parentElement.classList.remove('text-gray-500');
+              e.target.parentElement.classList.add('bg-white', 'shadow-sm', 'text-gray-900');
+            });
+          });
+        }, 0);
+      }
+
+      return `
+        <div class="grid lg:grid-cols-5 gap-6">
+          <!-- Sidebar / Nav -->
+          <div class="lg:col-span-1 space-y-4">
+            <div class="card-premium p-5 text-center bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+              <div class="w-12 h-12 mx-auto bg-white/10 rounded-xl flex items-center justify-center mb-3">
+                <i class="fas fa-user-shield text-amber-400"></i>
+              </div>
+              <div class="font-bold text-sm truncate">${escapeHtml(u.name)}</div>
+              <div class="text-[10px] text-gray-400 uppercase tracking-wider mt-1">${escapeHtml(u.role)}</div>
+              <button id="btnLogout" class="mt-4 w-full py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors">Dalje</button>
+            </div>
+
+            <nav class="card-premium overflow-hidden flex flex-col p-2 gap-1">
+              ${allowedTabs.map(t => `
+                <a href="#/admin?tab=${t}" data-nav class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${tab === t ? 'bg-gray-100 text-gray-900 font-bold shadow-sm' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}">
+                  <i class="fas fa-${t === 'artikuj' ? 'newspaper' : t === 'media' ? 'images' : t === 'komente' ? 'comments' : t === 'statistika' ? 'chart-bar' : t === 'kategori' ? 'layer-group' : 'cog'} w-5 text-center ${tab === t ? 'text-amber-500' : 'text-gray-400'}"></i>
+                  ${t.charAt(0).toUpperCase() + t.slice(1)}
+                </a>
+              `).join('')}
+            </nav>
+            
+            <a href="#/" data-nav class="block card-premium p-3 text-center text-xs font-bold text-gray-500 hover:text-amber-600 transition-colors">
+              <i class="fas fa-external-link-alt mr-1"></i> Shiko Faqen
+            </a>
+          </div>
+
+          <!-- Content Area -->
+          <div class="lg:col-span-4">
+            ${content}
+          </div>
+        </div>
+      `;
+    };
+
+    const renderStatic = (kind) => {
+      const map = {
+        rreth: { title: 'Rreth Nesh', body: 'Ky është një portal lajmesh profesionale në shqip.' },
+        kontakt: { title: 'Kontakt', body: 'Email: redaksia@portali.al' },
+        politika: { title: 'Politika e Privatësisë', body: 'Ne respektojmë privatësinë tuaj.' },
+        reklama: { title: 'Reklamo', body: 'Na kontaktoni për reklama.' },
+      };
+      const x = map[kind] || { title: 'Faqe', body: '' };
+      setMeta({ title: x.title, description: x.body });
+      return `<div class="max-w-2xl mx-auto card-premium p-8"><h1 class="font-display text-3xl font-black mb-4">${escapeHtml(x.title)}</h1><p class="text-gray-600">${escapeHtml(x.body)}</p></div>`;
+    };
+
+    /********************** 
+     *  Router & Render
+     **********************/
+    const parseRoute = () => {
+      const raw = location.hash || '#/';
+      const [pathPart, queryPart] = raw.split('?');
+      const path = pathPart.replace(/^#\/?/, '');
+      const seg = path.split('/').filter(Boolean);
+      const query = new URLSearchParams(queryPart || '');
+      return { raw, path, seg, query };
+    };
+
+    const render = () => {
+      // Ensure we start at the top of the page on navigation
+      window.scrollTo(0, 0);
+
+      const { seg, query } = parseRoute();
+      const [first, second] = seg;
+
+      let html = '';
+      if (!seg.length) html = renderHome();
+      else if (first === 'kategoria') html = renderCategory(second);
+      else if (first === 'nenkategoria') html = renderSubcategory(second);
+      else if (first === 'artikull') html = renderArticle(second);
+      else if (first === 'kerko') html = renderSearch(query);
+      else if (first === 'admin') html = renderAdmin(query);
+      else if (['rreth', 'kontakt', 'politika', 'reklama'].includes(first)) html = renderStatic(first);
+      else html = `<div class="card-premium p-8 text-center"><h2 class="text-2xl font-bold">Faqja nuk u gjet</h2></div>`;
+
+      const app = $('#app');
+      if (window.matchMedia('(max-width: 768px)').matches) app?.classList.add('page-fade');
+      setTimeout(() => {
+        app.innerHTML = html;
+        if (window.matchMedia('(max-width: 768px)').matches) app.classList.remove('page-fade');
+        wireAfterRender();
+        highlightBottomNav();
+      }, window.matchMedia('(max-width: 768px)').matches ? 80 : 0);
+    };
+
+    /********************** 
+     *  Admin Actions (Simplified)
+     **********************/
+    const showLogin = () => {
+      const root = $('#modalRoot');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div class="absolute inset-0 modal-backdrop"></div>
+          <div class="relative w-full max-w-md bg-white rounded-3xl shadow-premium overflow-hidden">
+            <div class="gradient-luxury p-6 text-white">
+              <h2 class="font-display text-2xl font-black text-center">Hyr në Panel</h2>
+            </div>
+            <form id="loginForm" class="p-6 space-y-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Përdoruesi</label>
+                <input name="username" class="search-premium w-full" required />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Fjalëkalimi</label>
+                <input name="password" type="password" class="search-premium w-full" required />
+              </div>
+              <button type="submit" class="btn-premium w-full justify-center"><i class="fas fa-sign-in-alt mr-2"></i>Hyr</button>
+            </form>
+            <button id="modalClose" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-all">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      $('#loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const user = state.users.find(u => u.username === fd.get('username') && u.password === fd.get('password'));
+        if (!user) return toast('Kredenciale të pasakta', 'error');
+        state.session.userId = user.id;
+        saveState();
+        rebuildIndex();
+        $('#modalRoot').innerHTML = '';
+        toast('Mirë se erdhe!', 'success');
+        render();
+      });
+
+      $('#modalClose').addEventListener('click', () => $('#modalRoot').innerHTML = '');
+      root.querySelector('.modal-backdrop').addEventListener('click', () => $('#modalRoot').innerHTML = '');
+    };
+
+    const openArticleEditor = (articleId = null) => {
+      const u = currentUser();
+      if (!u || !can.createArticle(u)) return toast('Nuk keni akses', 'error');
+
+      const isEdit = !!articleId;
+      const article = isEdit ? idx.articlesById.get(articleId) : {
+        title: '',
+        excerpt: '',
+        contentHtml: '',
+        categories: [],
+        tags: [],
+        status: STATUS.DRAFT,
+        breaking: false,
+        featured: false,
+        videoUrl: ''
+      };
+
+      if (isEdit && !article) return toast('Artikulli nuk u gjet', 'error');
+
+      // Determine initial subcategory
+      const currentCatSlug = article.categories[0] || CATEGORIES[0].slug;
+      const currentSub = article.categories.find(c => {
+        const cat = CATEGORIES.find(x => x.slug === currentCatSlug);
+        return cat?.subcategories?.some(s => s.slug === c);
+      }) || '';
+
+      const root = $('#modalRoot');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div class="absolute inset-0 modal-backdrop"></div>
+          <div class="relative w-full max-w-5xl bg-white rounded-3xl shadow-premium overflow-hidden max-h-[95vh] flex flex-col">
+            <div class="gradient-luxury p-6 text-white shrink-0 flex justify-between items-center">
+              <h2 class="font-display text-xl font-black">${isEdit ? 'Edito Artikullin' : 'Artikull i Ri'}</h2>
+              <button id="modalClose" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-all">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="overflow-y-auto p-6 flex-1">
+              <form id="articleForm" class="flex flex-col h-full gap-6">
+                <div class="grid md:grid-cols-12 gap-6">
+                  <!-- Left Col: Main Info -->
+                  <div class="md:col-span-8 space-y-5">
+                    <div>
+                      <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Titulli</label>
+                      <input name="title" class="search-premium w-full !text-lg !font-bold" value="${escapeHtml(article.title)}" placeholder="Shkruani titullin e artikullit..." required />
+                    </div>
+                    
+                    <div>
+                      <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Përmbajtja</label>
+                      <div class="border border-gray-200 rounded-xl overflow-hidden bg-white focus-within:ring-2 focus-within:ring-amber-400/50 transition-all">
+                        <div class="flex items-center gap-1 p-2 border-b border-gray-100 bg-gray-50/50 text-gray-600">
+                          <button type="button" data-cmd="bold" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all"><i class="fas fa-bold text-xs"></i></button>
+                          <button type="button" data-cmd="italic" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all"><i class="fas fa-italic text-xs"></i></button>
+                          <button type="button" data-cmd="underline" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all"><i class="fas fa-underline text-xs"></i></button>
+                          <span class="w-px h-4 bg-gray-300 mx-1"></span>
+                          <button type="button" data-cmd="h3" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all font-bold text-xs">H3</button>
+                          <button type="button" data-cmd="h4" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all font-bold text-xs">H4</button>
+                          <span class="w-px h-4 bg-gray-300 mx-1"></span>
+                          <button type="button" data-cmd="insertUnorderedList" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all"><i class="fas fa-list-ul text-xs"></i></button>
+                          <button type="button" data-cmd="insertOrderedList" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all"><i class="fas fa-list-ol text-xs"></i></button>
+                          <button type="button" data-cmd="formatBlock" data-val="blockquote" class="editor-btn w-8 h-8 rounded hover:bg-white hover:shadow-sm flex items-center justify-center transition-all"><i class="fas fa-quote-right text-xs"></i></button>
+                          <div class="flex-1"></div>
+                          <button type="button" data-cmd="removeFormat" class="editor-btn w-8 h-8 rounded hover:bg-red-50 text-red-500 hover:shadow-sm flex items-center justify-center transition-all" title="Pastro formatimin"><i class="fas fa-eraser text-xs"></i></button>
+                        </div>
+                        <div id="editorContent" class="p-5 min-h-[350px] outline-none prose prose-sm max-w-none" contenteditable="true">${article.contentHtml}</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Përmbledhja (Excerpt)</label>
+                      <textarea name="excerpt" class="search-premium w-full h-20 resize-none text-sm" placeholder="Një përshkrim i shkurtër...">${escapeHtml(article.excerpt)}</textarea>
+                    </div>
+                  </div>
+
+                  <!-- Right Col: Meta Info -->
+                  <div class="md:col-span-4 space-y-5">
+                    <div class="card-premium p-5 bg-gray-50/50 space-y-4">
+                      <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Rubrika</label>
+                        <select name="category" id="catSelect" class="search-premium w-full !py-2 !text-sm">
+                          ${CATEGORIES.map(c => `<option value="${c.slug}" ${article.categories.includes(c.slug) ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+                        </select>
+                      </div>
+                      
+                      <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Nën-Rubrika</label>
+                        <select name="subcategory" id="subSelect" class="search-premium w-full !py-2 !text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                          <option value="">-- Zgjidh --</option>
+                          <!-- Populated by JS -->
+                        </select>
+                      </div>
+
+                      <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Statusi</label>
+                        <select name="status" class="search-premium w-full !py-2 !text-sm">
+                          ${Object.values(STATUS).map(s => `<option value="${s}" ${article.status === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="card-premium p-5 bg-gray-50/50 space-y-4">
+                      <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer select-none">
+                        <div class="relative flex items-center">
+                          <input type="checkbox" name="breaking" class="peer sr-only" ${article.breaking ? 'checked' : ''}>
+                          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                        </div>
+                        <span class="font-bold text-sm text-gray-700">Breaking News</span>
+                      </label>
+                      
+                      <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer select-none">
+                        <div class="relative flex items-center">
+                          <input type="checkbox" name="featured" class="peer sr-only" ${article.featured ? 'checked' : ''}>
+                          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                        </div>
+                        <span class="font-bold text-sm text-gray-700">Artikull Kryesor</span>
+                      </label>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Video (YouTube)</label>
+                      <input name="videoUrl" class="search-premium w-full !py-2 !text-sm" value="${escapeHtml(article.videoUrl)}" placeholder="https://youtube.com/..." />
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Imazhi Kryesor</label>
+                      <select name="mainImageId" class="search-premium w-full !py-2 !text-sm">
+                        <option value="">-- Pa imazh --</option>
+                        ${state.media.map(m => `<option value="${m.id}" ${article.mainImageId === m.id ? 'selected' : ''}>${escapeHtml(m.title || 'Media')}</option>`).join('')}
+                      </select>
+                      <div class="mt-3 grid gap-3">
+                        <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-dashed border-gray-200 bg-white hover:border-amber-400 hover:bg-amber-50/30 transition-all cursor-pointer text-xs font-bold text-gray-600">
+                          <i class="fas fa-cloud-upload-alt text-amber-500"></i>
+                          Ngarko imazh të ri
+                          <input id="uploadImage" type="file" accept="image/*" class="hidden" />
+                        </label>
+                        <div id="uploadPreview" class="rounded-2xl border border-gray-200 bg-gray-50/60 p-3 text-[11px] text-gray-500">Nuk ka imazh të zgjedhur.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="pt-4 mt-auto border-t border-gray-100 flex justify-end gap-3 shrink-0">
+                  <button type="button" id="btnCancel" class="px-6 py-2.5 rounded-full border border-gray-300 font-bold text-gray-600 hover:bg-gray-50 transition-colors">Anulo</button>
+                  <button type="submit" class="btn-premium px-8"><i class="fas fa-save mr-2"></i>Ruaj Artikullin</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const catSelect = $('#catSelect');
+      const subSelect = $('#subSelect');
+      const editorBtns = $$('.editor-btn', $('#modalRoot'));
+      const uploadInput = $('#uploadImage');
+      const uploadPreview = $('#uploadPreview');
+      
+      const updateSubs = (selected = '') => {
+        const slug = catSelect.value;
+        const cat = CATEGORIES.find(c => c.slug === slug);
+        subSelect.innerHTML = '<option value="">-- Zgjidh --</option>';
+        if (cat && cat.subcategories) {
+          subSelect.disabled = false;
+          cat.subcategories.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.slug;
+            opt.textContent = s.label;
+            if ((selected && s.slug === selected) || (!selected && s.slug === currentSub)) opt.selected = true;
+            subSelect.appendChild(opt);
+          });
+        } else {
+          subSelect.disabled = true;
+        }
+      };
+
+      catSelect.addEventListener('change', () => updateSubs(''));
+      updateSubs(currentSub);
+
+      if (uploadInput) {
+        uploadInput.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const newMedia = {
+              id: uid(),
+              type: 'image',
+              title: file.name || 'Media',
+              credit: 'Ngarkim',
+              createdAt: Date.now(),
+              dataUrl: reader.result
+            };
+            state.media.unshift(newMedia);
+            saveState();
+            rebuildIndex();
+            const select = $('select[name="mainImageId"]', $('#modalRoot'));
+            if (select) {
+              const opt = document.createElement('option');
+              opt.value = newMedia.id;
+              opt.textContent = newMedia.title;
+              opt.selected = true;
+              select.insertBefore(opt, select.options[1] || null);
+              select.value = newMedia.id;
+            }
+            if (uploadPreview) {
+              uploadPreview.innerHTML = `
+                <div class="flex items-center gap-3">
+                  <img src="${newMedia.dataUrl}" alt="" class="w-16 h-12 rounded-lg object-cover" />
+                  <div>
+                    <div class="font-bold text-gray-700 text-xs">${escapeHtml(newMedia.title)}</div>
+                    <div class="text-[10px] text-gray-400">I ngarkuar tani</div>
+                  </div>
+                </div>
+              `;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      editorBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const cmd = btn.dataset.cmd;
+          const val = btn.dataset.val || null;
+          
+          if (cmd === 'h3' || cmd === 'h4') {
+            document.execCommand('formatBlock', false, cmd);
+          } else {
+            document.execCommand(cmd, false, val);
+          }
+          $('#editorContent').focus();
+        });
+      });
+
+      const close = () => root.innerHTML = '';
+      $('#modalClose').addEventListener('click', close);
+      $('#btnCancel').addEventListener('click', close);
+      root.querySelector('.modal-backdrop').addEventListener('click', close);
+
+      $('#articleForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const title = fd.get('title').trim();
+        const contentHtml = $('#editorContent').innerHTML;
+        
+        if (!title) return toast('Titulli është i detyrueshëm', 'error');
+
+        const now = Date.now();
+        
+        // Handle categories
+        const mainCat = fd.get('category');
+        const subCat = fd.get('subcategory');
+        const finalCats = [mainCat];
+        if (subCat && subCat !== mainCat) finalCats.push(subCat);
+
+        const newArticle = {
+          ...article,
+          title,
+          slug: isEdit ? article.slug : slugify(title) + '-' + uid().slice(0, 4),
+          excerpt: fd.get('excerpt').trim(),
+          contentHtml, // From contenteditable
+          categories: finalCats,
+          status: fd.get('status'),
+          breaking: fd.has('breaking'),
+          featured: fd.has('featured'),
+          videoUrl: fd.get('videoUrl').trim(),
+          mainImageId: fd.get('mainImageId') || null,
+          updatedAt: now,
+          author: isEdit ? article.author : u.name,
+          authorRole: isEdit ? article.authorRole : u.role
+        };
+
+        if (!isEdit) {
+          newArticle.id = uid();
+          newArticle.createdAt = now;
+          newArticle.publishedAt = newArticle.status === STATUS.PUBLISHED ? now : null;
+          newArticle.views = 0;
+          newArticle.mainImageId = newArticle.mainImageId || state.media[0]?.id || null;
+          state.articles.push(newArticle);
+        } else {
+          // If publishing for the first time
+          if (article.status !== STATUS.PUBLISHED && newArticle.status === STATUS.PUBLISHED && !article.publishedAt) {
+            newArticle.publishedAt = now;
+          }
+          const idxVal = state.articles.findIndex(a => a.id === article.id);
+          if (idxVal !== -1) state.articles[idxVal] = newArticle;
+        }
+
+        saveState();
+        rebuildIndex();
+        close();
+        toast('Artikulli u ruajt me sukses', 'success');
+        render();
+      });
+    };
+
+    const openCategoryEditor = (catSlug = null) => {
+      const isEdit = !!catSlug;
+      const cat = isEdit ? state.categories.find(c => c.slug === catSlug) : {
+        slug: '',
+        label: '',
+        icon: 'fa-layer-group',
+        color: 'red'
+      };
+
+      if (isEdit && !cat) return toast('Kategoria nuk u gjet', 'error');
+
+      const root = $('#modalRoot');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div class="absolute inset-0 modal-backdrop"></div>
+          <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-premium overflow-hidden">
+            <div class="gradient-luxury p-6 text-white flex justify-between items-center">
+              <h2 class="font-display text-xl font-black">${isEdit ? 'Edito Rubrikën' : 'Rubrikë e Re'}</h2>
+              <button id="modalClose" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-all"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="catForm" class="p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Emri i Rubrikës</label>
+                <input name="label" class="search-premium w-full" value="${escapeHtml(cat.label)}" required />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Ikona (FontAwesome)</label>
+                <div class="relative">
+                  <input name="icon" class="search-premium w-full pl-10" value="${escapeHtml(cat.icon)}" placeholder="fa-newspaper" />
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fas ${escapeHtml(cat.icon)}"></i></span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Tema e Ngjyrave</label>
+                <div class="grid grid-cols-5 gap-2">
+                  ${Object.keys(THEMES).map(k => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="color" value="${k}" class="peer sr-only" ${cat.color === k ? 'checked' : ''}>
+                      <div class="w-full aspect-square rounded-lg border-2 border-transparent peer-checked:border-gray-900 peer-checked:scale-110 transition-all ${THEMES[k].bgFrom.replace('from-', 'bg-')}"></div>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+              <button type="submit" class="btn-premium w-full justify-center mt-4">Ruaj</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      const close = () => root.innerHTML = '';
+      $('#modalClose').addEventListener('click', close);
+      root.querySelector('.modal-backdrop').addEventListener('click', close);
+
+      $('#catForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const label = fd.get('label').trim();
+        const icon = fd.get('icon').trim();
+        const color = fd.get('color') || 'red';
+        const styles = THEMES[color];
+
+        if (!label) return toast('Emri është i detyrueshëm', 'error');
+
+        const newCat = {
+          ...cat,
+          label,
+          icon,
+          color,
+          ...styles
+        };
+
+        if (!isEdit) {
+          newCat.slug = slugify(label);
+          if (state.categories.find(c => c.slug === newCat.slug)) return toast('Kjo rubrikë ekziston!', 'error');
+          newCat.subcategories = [];
+          state.categories.push(newCat);
+        } else {
+          const idx = state.categories.findIndex(c => c.slug === cat.slug);
+          if (idx !== -1) state.categories[idx] = newCat;
+        }
+
+        saveState();
+        // Global var update is handled by reference since it's the same array, but safe to do:
+        CATEGORIES = state.categories; 
+        renderShell(); // Re-render nav
+        render(); // Re-render page
+        close();
+        toast('Rubrika u ruajt', 'success');
+      });
+    };
+
+    const openSubCategoryEditor = (parentSlug) => {
+      const parent = state.categories.find(c => c.slug === parentSlug);
+      if (!parent) return;
+
+      const root = $('#modalRoot');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div class="absolute inset-0 modal-backdrop"></div>
+          <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-premium overflow-hidden">
+            <div class="gradient-luxury p-6 text-white flex justify-between items-center">
+              <h2 class="font-display text-xl font-black">Nën-Rubrikat: ${escapeHtml(parent.label)}</h2>
+              <button id="modalClose" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-all"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6">
+              <div class="space-y-2 mb-6 max-h-[300px] overflow-y-auto">
+                ${(parent.subcategories || []).map((sub, i) => `
+                  <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                    <div class="flex items-center gap-3">
+                      <span class="${sub.icon} text-gray-500"></span>
+                      <span class="font-bold text-sm">${escapeHtml(sub.label)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button class="text-amber-600 hover:text-amber-700 btnEditSub" data-slug="${sub.slug}"><i class="fas fa-pen"></i></button>
+                      <button class="text-red-500 hover:text-red-700 btnDeleteSub" data-slug="${sub.slug}"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </div>
+                `).join('')}
+                ${(!parent.subcategories || parent.subcategories.length === 0) ? '<p class="text-sm text-gray-400">Nuk ka nën-rubrika.</p>' : ''}
+              </div>
+              
+              <form id="subForm" class="pt-4 border-t border-gray-100">
+                <h4 id="subFormTitle" class="font-bold text-sm mb-3">Shto Nën-Rubrikë</h4>
+                <input type="hidden" name="slug" />
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                  <input name="label" class="search-premium !py-2 !text-sm" placeholder="Emri (psh. Kosovë)" required />
+                  <input name="icon" class="search-premium !py-2 !text-sm" placeholder="Ikona (fa-flag)" />
+                </div>
+                <div class="flex gap-2">
+                  <button id="subFormBtn" type="submit" class="btn-premium w-full justify-center !py-2 !text-sm">Shto</button>
+                  <button id="subFormCancel" type="button" class="w-full px-4 py-2 rounded-full border border-gray-300 text-xs font-bold text-gray-600 hover:bg-gray-50">Anulo</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const close = () => root.innerHTML = '';
+      $('#modalClose').addEventListener('click', close);
+      root.querySelector('.modal-backdrop').addEventListener('click', close);
+
+      const subForm = $('#subForm');
+      const subFormTitle = $('#subFormTitle');
+      const subFormBtn = $('#subFormBtn');
+      const subFormCancel = $('#subFormCancel');
+
+      const resetSubForm = () => {
+        subForm.reset();
+        subForm.querySelector('[name="slug"]').value = '';
+        subFormTitle.textContent = 'Shto Nën-Rubrikë';
+        subFormBtn.textContent = 'Shto';
+      };
+
+      // Handle delete
+      $$('.btnDeleteSub', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!confirm('Sigurt?')) return;
+          parent.subcategories = parent.subcategories.filter(s => s.slug !== btn.dataset.slug);
+          saveState();
+          openSubCategoryEditor(parentSlug); // Refresh
+          renderShell();
+        });
+      });
+
+      // Handle edit
+      $$('.btnEditSub', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sub = (parent.subcategories || []).find(s => s.slug === btn.dataset.slug);
+          if (!sub) return;
+          subForm.querySelector('[name="label"]').value = sub.label;
+          subForm.querySelector('[name="icon"]').value = sub.icon || '';
+          subForm.querySelector('[name="slug"]').value = sub.slug;
+          subFormTitle.textContent = 'Edito Nën-Rubrikën';
+          subFormBtn.textContent = 'Ruaj';
+        });
+      });
+
+      subFormCancel.addEventListener('click', resetSubForm);
+
+      subForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const label = fd.get('label').trim();
+        const icon = fd.get('icon').trim() || 'fas fa-angle-right';
+        const slug = fd.get('slug');
+        
+        if (!label) return;
+
+        if (!parent.subcategories) parent.subcategories = [];
+
+        if (slug) {
+          const idxSub = parent.subcategories.findIndex(s => s.slug === slug);
+          if (idxSub !== -1) {
+            parent.subcategories[idxSub] = {
+              ...parent.subcategories[idxSub],
+              label,
+              icon,
+              accent: parent.accent
+            };
+          }
+        } else {
+          const newSlug = slugify(label);
+          if (parent.subcategories.find(s => s.slug === newSlug)) return toast('Nën-rubrika ekziston', 'error');
+          parent.subcategories.push({
+            label,
+            slug: newSlug,
+            icon,
+            accent: parent.accent
+          });
+        }
+
+        saveState();
+        openSubCategoryEditor(parentSlug); // Refresh
+        renderShell();
+      });
+    };
+
+    const wireAfterRender = () => {
+      $('#btnOpenLogin')?.addEventListener('click', showLogin);
+      $('#btnLogout')?.addEventListener('click', () => {
+        state.session.userId = null;
+        saveState();
+        toast('U çkyçë me sukses', 'success');
+        render();
+      });
+
+      if ($('#btnNewArticle')) {
+        $('#btnNewArticle').addEventListener('click', () => openArticleEditor());
+      }
+
+      $('#adminCategoryFilter')?.addEventListener('change', (e) => {
+        const val = e.target.value;
+        const base = '#/admin?tab=artikuj';
+        location.hash = val === 'all' ? base : `${base}&cat=${encodeURIComponent(val)}`;
+      });
+
+      $$('.btnEditArticle').forEach(btn => {
+        btn.addEventListener('click', () => openArticleEditor(btn.dataset.id));
+      });
+
+      $('#searchForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        location.hash = `#/kerko?q=${encodeURIComponent(fd.get('q'))}&category=${encodeURIComponent(fd.get('category'))}`;
+      });
+
+      // Breaking ticker
+      const breaking = getBreaking();
+      if ($('#breakingTicker') && breaking.length) {
+        const itemsHtml = breaking.map(a => `
+          <a href="#/artikull/${a.id}/${a.slug}" data-nav class="ticker-item">
+            <span class="text-amber-500 mr-1"><i class="fas fa-angle-right"></i></span>
+            ${escapeHtml(a.title)}
+          </a>
+        `).join('');
+        // Duplicate for seamless loop
+        $('#breakingTicker').innerHTML = itemsHtml + itemsHtml;
+      }
+
+      // Ads and settings
+      const adsEnabled = state.settings.adsEnabled !== false;
+      const adTop = $('#adTop');
+      const adHomeMid = $('#adHomeMid');
+      const adHomeSide = $('#adHomeSide');
+      const adArticleInline = $('#adArticleInline');
+      const adFooterWide = $('#adFooterWide');
+      const adSidebar = $('#adSidebar');
+      const adSidebarTall = $('#adSidebarTall');
+      if (adTop) {
+        adTop.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adTopLabel');
+        if (label) label.textContent = state.settings.adSlots?.top || 'Hapësirë Reklame (970x90)';
+      }
+      if (adHomeMid) {
+        adHomeMid.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adHomeMidLabel');
+        if (label) label.textContent = state.settings.adSlots?.homeMid || 'Reklamë (970x90)';
+      }
+      if (adHomeSide) {
+        adHomeSide.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adHomeSideLabel');
+        if (label) label.textContent = state.settings.adSlots?.homeSide || 'Reklamë (300x250)';
+      }
+      if (adArticleInline) {
+        adArticleInline.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adArticleInlineLabel');
+        if (label) label.textContent = state.settings.adSlots?.articleInline || 'Reklamë (728x90)';
+      }
+      if (adFooterWide) {
+        adFooterWide.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adFooterWideLabel');
+        if (label) label.textContent = state.settings.adSlots?.footerWide || 'Reklamë (970x90)';
+      }
+      if (adSidebar) {
+        adSidebar.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adSidebarLabel');
+        if (label) label.textContent = state.settings.adSlots?.sidebar || 'Reklamë (300x250)';
+      }
+      if (adSidebarTall) {
+        adSidebarTall.classList.toggle('hidden', !adsEnabled);
+        const label = $('#adSidebarTallLabel');
+        if (label) label.textContent = state.settings.adSlots?.sidebarTall || 'Reklamë (300x600)';
+      }
+
+      // Hero slider
+      const heroSlides = $$('.hero-slide');
+      const heroDots = $$('#heroDots .hero-dot');
+      if (heroSlides.length > 1) {
+        let heroIndex = 0;
+        let heroTimer = null;
+
+        const showHero = (idx) => {
+          heroSlides.forEach((s, i) => s.classList.toggle('active', i === idx));
+          heroDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+          heroIndex = idx;
+        };
+
+        const nextHero = () => showHero((heroIndex + 1) % heroSlides.length);
+        const prevHero = () => showHero((heroIndex - 1 + heroSlides.length) % heroSlides.length);
+
+        const startHero = () => {
+          if (heroTimer) clearInterval(heroTimer);
+          heroTimer = setInterval(nextHero, 6000);
+        };
+
+        $('#heroNext')?.addEventListener('click', () => { nextHero(); startHero(); });
+        $('#heroPrev')?.addEventListener('click', () => { prevHero(); startHero(); });
+        heroDots.forEach(dot => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.dataset.index || 0);
+            showHero(idx);
+            startHero();
+          });
+        });
+        startHero();
+      }
+
+      // Admin Handlers
+      if ($('#uploadMediaInput')) {
+        $('#uploadMediaInput').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const newMedia = {
+              id: uid(),
+              type: 'image',
+              title: file.name,
+              credit: 'Ngarkim',
+              createdAt: Date.now(),
+              dataUrl: reader.result
+            };
+            state.media.unshift(newMedia);
+            saveState();
+            rebuildIndex();
+            toast('Media u ngarkua me sukses', 'success');
+            render();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      $$('.btnDeleteMedia').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          if(!confirm('A jeni të sigurt?')) return;
+          const id = e.currentTarget.dataset.id;
+          state.media = state.media.filter(m => m.id !== id);
+          saveState();
+          rebuildIndex();
+          toast('Media u fshi', 'success');
+          render();
+        });
+      });
+
+      if ($('#settingsForm')) {
+        $('#settingsForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          state.settings.siteName = fd.get('siteName');
+          state.settings.siteTagline = fd.get('siteTagline');
+          state.settings.adsEnabled = fd.has('adsEnabled');
+          
+          const processAd = (key) => {
+            const type = fd.get(`ad_${key}_type`);
+            return {
+              type,
+              value: type === 'text' ? fd.get(`ad_${key}_text`) : fd.get(`ad_${key}_image`),
+              url: fd.get(`ad_${key}_url`)
+            };
+          };
+
+          state.settings.adSlots = {
+            top: processAd('top'),
+            homeMid: processAd('homeMid'),
+            articleInline: processAd('articleInline'),
+            footerWide: processAd('footerWide'),
+            sidebar: processAd('sidebar'),
+            homeSide: processAd('homeSide'),
+            sidebarTall: processAd('sidebarTall')
+          };
+
+          saveState();
+          toast('Cilësimet u ruajtën', 'success');
+          render();
+        });
+      }
+
+      // Ad Rendering Logic
+      const renderAdSlot = (key, elId, labelId) => {
+        const el = $(elId);
+        if (!el) return;
+        
+        if (!state.settings.adsEnabled) {
+          el.classList.add('hidden');
+          return;
+        }
+        
+        el.classList.remove('hidden');
+        const slot = state.settings.adSlots?.[key];
+        
+        // Handle Legacy String Data or Empty
+        if (!slot || typeof slot === 'string') {
+          const val = typeof slot === 'string' ? slot : (key === 'top' ? 'Hapësirë Reklame (970x90)' : 'Reklamë');
+          // Reset to text style
+          el.innerHTML = `
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-4 h-full flex items-center justify-center bg-gray-50">
+              <div class="text-gray-400 flex items-center justify-center gap-2">
+                <i class="fas fa-ad text-xl"></i> <span class="font-medium">${escapeHtml(val)}</span>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Handle Typed Data
+        if (slot.type === 'image' && slot.value) {
+          const m = idx.mediaById.get(slot.value);
+          if (m) {
+            el.innerHTML = `
+              <a href="${escapeHtml(slot.url || 'https://example.com')}" target="_blank" rel="nofollow noopener" class="block w-full h-full relative group">
+                <img src="${m.dataUrl}" alt="Reklamë" class="w-full h-full object-cover rounded-xl shadow-sm transition-transform group-hover:scale-[1.01]" />
+                ${slot.url ? '<div class="absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"><i class="fas fa-external-link-alt text-white drop-shadow-md"></i></div>' : ''}
+              </a>
+            `;
+            // Remove padding to let image fill
+            if(el.classList.contains('p-6')) el.classList.remove('p-6'); 
+            if(el.classList.contains('p-5')) el.classList.remove('p-5');
+          } else {
+             // Fallback if image deleted
+             el.innerHTML = `<div class="bg-gray-100 rounded-xl h-full flex items-center justify-center text-gray-400 text-xs">Imazhi nuk u gjet</div>`;
+          }
+        } else {
+          // Text Type
+          el.innerHTML = `
+            <div class="border-2 border-dashed border-gray-300 rounded-xl p-4 h-full flex items-center justify-center bg-white">
+              <div class="text-gray-400 flex items-center justify-center gap-2">
+                <i class="fas fa-ad text-xl"></i> <span class="font-medium">${escapeHtml(slot.value || 'Hapësirë Reklame')}</span>
+              </div>
+            </div>
+          `;
+          // Restore padding if needed (simple check)
+          if(!el.classList.contains('p-6') && !el.classList.contains('p-5')) el.classList.add('p-6');
+        }
+      };
+
+      renderAdSlot('top', '#adTop', '#adTopLabel');
+      renderAdSlot('homeMid', '#adHomeMid', '#adHomeMidLabel');
+      renderAdSlot('homeSide', '#adHomeSide', '#adHomeSideLabel');
+      renderAdSlot('articleInline', '#adArticleInline', '#adArticleInlineLabel');
+      renderAdSlot('footerWide', '#adFooterWide', '#adFooterWideLabel');
+      renderAdSlot('sidebar', '#adSidebar', '#adSidebarLabel');
+      renderAdSlot('sidebarTall', '#adSidebarTall', '#adSidebarTallLabel');
+    };
+
+    /********************** 
+     *  Shell & Global
+     **********************/
+    const renderShell = () => {
+      const d = new Date();
+      const dateStr = d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
+      const timeStr = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+      $('#topDate').textContent = `${dateStr} • ${timeStr}`;
+      $('#year').textContent = new Date().getFullYear();
+
+      // Navigation with luxury styling and category colors
+      $('#navCats').innerHTML = `
+        <div class="nav-item">
+          <a class="nav-link" href="#/" data-nav data-cat="ballina">
+            <span class="nav-icon"><i class="fas fa-home"></i></span>
+            <span>Ballina</span>
+          </a>
+        </div>
+        ${CATEGORIES.map(c => {
+          const hasSub = c.subcategories?.length > 0;
+          if (hasSub) {
+            return `
+              <div class="nav-item">
+                <a class="nav-link" href="#/kategoria/${c.slug}" data-nav data-cat="${c.slug}">
+                  <span class="nav-icon"><i class="fas ${c.icon}"></i></span>
+                  <span>${escapeHtml(c.label)}</span>
+                  <i class="fas fa-chevron-down nav-arrow"></i>
+                </a>
+                <div class="dropdown-luxury" style="--dropdown-accent: linear-gradient(90deg, ${c.accent}, ${c.accent}80);">
+                  <div class="dropdown-header">
+                    <h4><i class="fas ${c.icon}" style="color: ${c.accent}; margin-right: 10px;"></i>${escapeHtml(c.label)}</h4>
+                  </div>
+                  <div class="dropdown-content">
+                    ${c.subcategories.map(sub => {
+                      const subAccent = sub.accent || c.accent;
+                      return `
+                      <a href="#/nenkategoria/${sub.slug}" data-nav class="dropdown-item" data-sub="${sub.slug.split('-')[0]}" style="--item-accent: ${subAccent}; --item-icon-bg: linear-gradient(135deg, ${subAccent}20, ${subAccent}10); --item-gradient: linear-gradient(135deg, ${subAccent}14, ${subAccent}06); --item-shadow: ${subAccent}55;">
+                        <span class="item-icon"><span class="${sub.icon}"></span></span>
+                        <span class="item-text">
+                          <span class="item-title">${escapeHtml(sub.label)}</span>
+                          <span class="item-desc">Lajmet e fundit</span>
+                        </span>
+                        <i class="fas fa-arrow-right item-arrow"></i>
+                      </a>
+                    `;
+                    }).join('')}
+                  </div>
+                  <div class="dropdown-footer" style="--footer-accent: ${c.accent};">
+                    <a href="#/kategoria/${c.slug}" data-nav>
+                      <span>Shiko të gjitha</span>
+                      <i class="fas fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="nav-item">
+              <a class="nav-link" href="#/kategoria/${c.slug}" data-nav data-cat="${c.slug}">
+                <span class="nav-icon"><i class="fas ${c.icon}"></i></span>
+                <span>${escapeHtml(c.label)}</span>
+              </a>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      // Mobile drawer navigation
+      const mobileNav = $('#mobileNavCats');
+      if (mobileNav) {
+        mobileNav.innerHTML = `
+          <a href="#/" data-nav class="mobile-drawer-link">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: #d4af3720; color: #d4af37;">
+              <i class="fas fa-house text-xs"></i>
+            </span>
+            <span>Ballina</span>
+          </a>
+          ${CATEGORIES.map(c => {
+            const subList = c.subcategories || [];
+            return `
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <a href="#/kategoria/${c.slug}" data-nav class="mobile-drawer-link flex-1">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: ${c.accent}20; color: ${c.accent};">
+                      <i class="fas ${c.icon} text-xs"></i>
+                    </span>
+                    <span>${escapeHtml(c.label)}</span>
+                  </a>
+                  ${subList.length ? `
+                    <button class="mobile-sub-toggle" data-sub-toggle aria-label="Shfaq nënrubrikat">
+                      <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                  ` : ''}
+                </div>
+                ${subList.length ? `
+                  <div class="mobile-sub-list ml-6 space-y-2">
+                    ${subList.map(sub => `
+                      <a href="#/nenkategoria/${sub.slug}" data-nav class="mobile-drawer-link" style="font-size: 11px; text-transform: none; letter-spacing: 0.02em;">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: ${c.accent}12; color: ${c.accent};">
+                          <i class="${sub.icon} text-[10px]"></i>
+                        </span>
+                        <span>${escapeHtml(sub.label)}</span>
+                      </a>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+
+      // Footer categories with colors
+      $('#footerCats').innerHTML = CATEGORIES.map(c => `
+        <a href="#/kategoria/${c.slug}" data-nav class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white/10 transition-all group">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center transition-all" style="background: ${c.accent}20; color: ${c.accent};">
+            <i class="fas ${c.icon} text-sm group-hover:scale-110 transition-transform"></i>
+          </span>
+          <span class="font-medium">${escapeHtml(c.label)}</span>
+        </a>
+      `).join('');
+    };
+
+    const highlightBottomNav = () => {
+      const { seg } = parseRoute();
+      const first = seg[0] || 'home';
+      $$('.bottom-nav-link').forEach(link => {
+        const tab = link.dataset.tab;
+        let active = false;
+        if (first === 'home' || first === '') active = tab === 'home';
+        else if (first === 'kategoria' || first === 'nenkategoria') active = tab === 'lajme';
+        else if (first === 'kerko') active = tab === 'kerko';
+        else if (first === 'admin') active = tab === 'admin';
+        link.classList.toggle('active', active);
+      });
+    };
+
+    const wireGlobal = () => {
+      document.addEventListener('click', e => {
+        if (e.target.closest('a[data-nav]')) {
+          // Log click analytics would go here
+        }
+      });
+
+      $('#btnAdmin').addEventListener('click', () => {
+        const u = currentUser();
+        location.hash = u ? '#/admin?tab=artikuj' : '#/admin';
+      });
+
+      $('#btnTheme').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        toast(document.documentElement.classList.contains('dark') ? 'Tema e errët' : 'Tema e çelët', 'success');
+      });
+
+      $('#btnSearch').addEventListener('click', () => {
+        const q = $('#globalSearch').value.trim();
+        location.hash = q ? `#/kerko?q=${encodeURIComponent(q)}` : '#/kerko';
+      });
+
+      $('#globalSearch').addEventListener('keydown', e => {
+        if (e.key === 'Enter') $('#btnSearch').click();
+      });
+
+      $('#btnNewsletter').addEventListener('click', () => {
+        const email = $('#newsletterEmail').value.trim();
+        if (email && email.includes('@')) {
+          $('#newsletterMsg').textContent = 'Faleminderit! Jeni abonuar.';
+          $('#newsletterEmail').value = '';
+        } else {
+          $('#newsletterMsg').textContent = 'Shkruani një email të vlefshëm.';
+        }
+      });
+
+      const bottomNav = $('#bottomNav');
+      const drawer = $('#mobileDrawer');
+      const mobileBtn = $('#mobileMenuBtn');
+      if (bottomNav) bottomNav.style.display = window.matchMedia('(max-width: 768px)').matches ? 'block' : 'none';
+      window.addEventListener('resize', () => {
+        if (bottomNav) bottomNav.style.display = window.matchMedia('(max-width: 768px)').matches ? 'block' : 'none';
+      });
+
+      if (mobileBtn && drawer) {
+        mobileBtn.addEventListener('click', () => {
+          drawer.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+
+      const menuBottomBtn = $('[data-menu]');
+      if (menuBottomBtn && drawer) {
+        menuBottomBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          drawer.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+
+      if (drawer) {
+        drawer.addEventListener('click', (e) => {
+          if (e.target.matches('[data-close]') || e.target.closest('[data-close]') || e.target.closest('a[data-nav]')) {
+            drawer.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+
+        $$('.mobile-sub-toggle', drawer).forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const list = btn.closest('.space-y-2')?.querySelector('.mobile-sub-list');
+            if (!list) return;
+            list.classList.toggle('open');
+            btn.classList.toggle('open');
+          });
+        });
+      }
+
+      highlightBottomNav();
+    };
+
+    /********************** 
+     *  Boot
+     **********************/
+    const initWeather = async () => {
+      try {
+        // Try to get location
+        const locRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
+        if (!locRes.ok) throw new Error('Location failed');
+        const locData = await locRes.json();
+        
+        // Update DOM
+        const locEl = $('#userLocation');
+        if (locEl) locEl.textContent = locData.city || locData.country;
+
+        // Get Weather
+        const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${locData.latitude}&longitude=${locData.longitude}&current_weather=true`);
+        if (!weatherRes.ok) throw new Error('Weather failed');
+        const weatherData = await weatherRes.json();
+        
+        const temp = Math.round(weatherData.current_weather.temperature);
+        const code = weatherData.current_weather.weathercode;
+        
+        $('#userTemp').textContent = `${temp}°C`;
+        
+        const iconEl = $('#weatherIcon');
+        let iconClass = 'fas fa-sun text-amber-400';
+        
+        // WMO Weather interpretation codes
+        if (code === 0) iconClass = 'fas fa-sun text-amber-400';
+        else if (code === 1 || code === 2 || code === 3) iconClass = 'fas fa-cloud-sun text-amber-200';
+        else if (code === 45 || code === 48) iconClass = 'fas fa-smog text-gray-400';
+        else if (code >= 51 && code <= 67) iconClass = 'fas fa-cloud-rain text-blue-400';
+        else if (code >= 71 && code <= 77) iconClass = 'fas fa-snowflake text-white';
+        else if (code >= 80 && code <= 82) iconClass = 'fas fa-cloud-showers-heavy text-blue-500';
+        else if (code >= 95) iconClass = 'fas fa-bolt text-purple-500';
+        
+        iconEl.className = `${iconClass} group-hover:rotate-12 transition-transform duration-500 drop-shadow-[0_0_10px_currentColor]`;
+
+      } catch (e) {
+        console.warn('Weather widget error:', e);
+        // Fallback to static text if fetch fails
+        $('#userLocation').textContent = 'Prishtinë';
+        $('#userTemp').textContent = '20°C';
+      }
+    };
+
+    const boot = () => {
+      renderShell();
+      wireGlobal();
+      render();
+      window.addEventListener('hashchange', render);
+      initWeather();
+    };
+
+    boot();
+  </script>
+</body>
+</html>
