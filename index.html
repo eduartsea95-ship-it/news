@@ -520,9 +520,9 @@
 
     .logo-inner {
       border: 2px solid rgba(212, 175, 55, 0.4);
-      border-radius: 16px;
-      width: 58px;
-      height: 58px;
+      border-radius: 20px;
+      width: 76px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -549,6 +549,68 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
       position: relative;
       z-index: 1;
+    }
+
+    .logo-hero {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.7));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: logoGlow 6s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .logo-hero::before {
+      content: '';
+      position: absolute;
+      inset: -40% 30% 60% 30%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 60%);
+      opacity: 0.8;
+      animation: logoShimmer 5s ease-in-out infinite;
+    }
+
+    .logo-hero img {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.4s ease;
+      filter: drop-shadow(0 12px 25px rgba(15, 23, 42, 0.25));
+    }
+
+    .logo-main {
+      filter: drop-shadow(0 18px 40px rgba(15, 23, 42, 0.25));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .logo-main:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 22px 50px rgba(15, 23, 42, 0.3));
+    }
+
+    .logo-hero:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .logo-hero:hover img {
+      transform: scale(1.02);
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18), 0 0 0 rgba(212, 175, 55, 0.2); }
+      50% { box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28), 0 0 30px rgba(212, 175, 55, 0.35); }
+    }
+
+    @keyframes logoShimmer {
+      0%, 100% { transform: translateY(-10%); opacity: 0.6; }
+      50% { transform: translateY(10%); opacity: 1; }
     }
 
     /* Mobile Menu Enhanced */
@@ -872,6 +934,18 @@
       box-shadow: 0 0 12px rgba(240, 200, 96, 0.6);
     }
 
+    .hero-title-pill {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.65), rgba(17, 24, 39, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      padding: 2px 8px;
+      border-radius: 10px;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
     /* Mini Card */
     .mini-card {
       transition: all 0.3s ease;
@@ -1031,6 +1105,14 @@
       display: none;
     }
 
+    @media (max-width: 768px) {
+      .bottom-nav { display: block; }
+    }
+
+    @media (min-width: 769px) {
+      .bottom-nav { display: none; }
+    }
+
     .bottom-nav-inner {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1105,6 +1187,30 @@
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(220, 38, 38, 0.18));
       border-color: rgba(212, 175, 55, 0.45);
       box-shadow: 0 20px 34px rgba(15, 23, 42, 0.2);
+    }
+
+    .dark .bottom-nav {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(2, 6, 23, 0.9) 100%);
+      border-top-color: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 -18px 40px rgba(2, 6, 23, 0.65);
+    }
+
+    .dark .bottom-nav-link {
+      color: #cbd5e1;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.6));
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 22px rgba(2, 6, 23, 0.6);
+    }
+
+    .dark .bottom-nav-icon {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(15, 23, 42, 0.35));
+      color: #f8fafc;
+    }
+
+    .dark .bottom-nav-link.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(220, 38, 38, 0.25));
+      border-color: rgba(212, 175, 55, 0.4);
     }
 
     /* Mobile Drawer Navigation */
@@ -1290,6 +1396,68 @@
       color: var(--primary-dark);
     }
 
+    /* Luxury Logo Intro */
+    .logo-intro {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .logo-intro.done {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .logo-intro .reveal-mask {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .logo-intro .reveal-mask::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      transform: translateX(-120%);
+      animation: maskSweep 2.6s ease-in-out forwards;
+      pointer-events: none;
+    }
+
+    .logo-intro img {
+      width: min(60vw, 360px);
+      height: auto;
+      filter: brightness(1);
+      animation: logoReveal 2.6s ease-in-out forwards;
+    }
+
+    .logo-hero img {
+      filter: brightness(0);
+    }
+
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); filter: brightness(1); }
+      40% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(0); }
+    }
+
+    @keyframes maskSweep {
+      0% { transform: translateX(-120%); }
+      60% { transform: translateX(20%); }
+      100% { transform: translateX(120%); }
+    }
+
     /* App-like Mobile UX Enhancements */
     #app {
       opacity: 1;
@@ -1345,6 +1513,25 @@
         display: none !important;
       }
 
+      .top-bar {
+        display: none !important;
+      }
+
+      .header-main {
+        gap: 0.5rem !important;
+      }
+
+      .mobile-menu a {
+        padding: 0.35rem 0.6rem !important;
+        border-radius: 14px !important;
+      }
+
+      .mobile-menu .w-9 {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 10px !important;
+      }
+
       #app > * {
         animation: mobileFadeIn 0.35s ease both;
       }
@@ -1367,9 +1554,9 @@
       }
 
       .logo-inner {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
       }
 
       .logo-text {
@@ -1377,7 +1564,7 @@
       }
 
       header h1.font-display {
-        font-size: 1.35rem !important;
+        font-size: 1.2rem !important;
         line-height: 1.05 !important;
       }
 
@@ -1405,14 +1592,51 @@
       .mobile-menu .font-black {
         font-size: 10px !important;
       }
+
+      /* Mobile header simplified */
+      .mobile-menu {
+        padding: 0.5rem 0 !important;
+      }
+
+      .mobile-menu img {
+        height: 2rem;
+      }
+
+      /* Article page - minimal header on mobile */
+      .article-header-mobile {
+        padding: 1rem !important;
+      }
+
+      .article-header-mobile h1 {
+        font-size: 1.5rem !important;
+        line-height: 1.2 !important;
+      }
+
+      .article-header-mobile .badge-premium {
+        padding: 4px 10px !important;
+        font-size: 9px !important;
+      }
+
+      .article-content-mobile {
+        padding: 1rem !important;
+      }
+
+      .article-content-mobile .prose {
+        font-size: 15px !important;
+      }
     }
   </style>
 </head>
 <body class="antialiased">
+  <div class="logo-intro" id="logoIntro">
+    <div class="reveal-mask">
+      <img src="https://www.dropbox.com/scl/fi/4b0m1qklj79m2ua0464ea/shqip360logo.png?rlkey=de5xipzkkbkvim9qkndajfww7&st=8kbg2cjj&dl=1" alt="PORTALI" />
+    </div>
+  </div>
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[100] bg-white px-4 py-2 rounded-lg shadow-lg">Kalo te përmbajtja</a>
 
   <!-- Top Bar -->
-  <div class="gradient-luxury text-white">
+  <div class="gradient-luxury text-white top-bar">
     <div class="max-w-7xl mx-auto px-4 py-2">
       <div class="flex items-center justify-between text-sm">
         <div class="flex items-center gap-6">
@@ -1454,34 +1678,12 @@
   <!-- Header -->
   <header class="sticky top-0 z-50 nav-container">
     <div class="max-w-7xl mx-auto px-4 py-4">
-      <div class="flex flex-col lg:flex-row items-center gap-6">
-        <!-- Luxury Logo -->
-        <a href="#/" class="flex items-center gap-4 group">
-          <div class="logo-container hover-lift">
-            <div class="logo-inner">
-              <span class="logo-text">P</span>
-            </div>
-          </div>
-          <div class="text-center lg:text-left">
-            <h1 class="font-display text-4xl font-black tracking-tighter text-gray-900 group-hover:text-red-600 transition-colors">
-              PORTALI
-            </h1>
-            <p class="text-[10px] text-amber-600 font-bold tracking-[0.2em] uppercase">Ekselenca në Informim</p>
-          </div>
+      <div class="flex flex-col lg:flex-row items-center justify-center gap-6 header-main">
+        <!-- Luxury Center Logo (Hidden on mobile, shown only on lg+) -->
+        <a href="#/" class="hidden lg:flex items-center justify-center">
+          <img src="https://www.dropbox.com/scl/fi/4b0m1qklj79m2ua0464ea/shqip360logo.png?rlkey=de5xipzkkbkvim9qkndajfww7&st=8kbg2cjj&dl=1" alt="PORTALI" class="logo-main h-20 md:h-24 lg:h-32 object-contain drop-shadow-[0_18px_40px_rgba(15,23,42,0.25)] transition-transform duration-500 hover:scale-[1.02]" />
         </a>
 
-        <!-- Search -->
-        <div class="flex-1 w-full lg:w-auto header-search">
-          <div class="relative max-w-xl mx-auto">
-            <input id="globalSearch" type="search" placeholder="Eksploro lajmet më të fundit..." class="search-premium w-full text-center lg:text-left !bg-gray-50/50" />
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button id="btnSearch" class="btn-gold !py-2 !px-6 !text-sm flex items-center gap-2">
-            <i class="fas fa-search text-xs"></i> Kërko
-          </button>
-        </div>
       </div>
     </div>
 
@@ -1493,13 +1695,10 @@
         </div>
         <!-- Mobile Menu -->
         <div class="mobile-menu flex items-center justify-between py-2">
-          <a href="#/" class="flex items-center gap-3 group px-3 py-2 rounded-2xl bg-white/80 border border-amber-200/60 shadow-lg backdrop-blur-md hover:shadow-xl transition-all">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white shadow-md">
-              <i class="fas fa-home text-sm"></i>
-            </span>
-            <span class="font-black text-gray-900 uppercase text-[11px] tracking-[0.2em] group-hover:text-amber-600 transition-colors">Ballina</span>
+          <a href="#/" class="flex items-center gap-2 group">
+            <img src="https://www.dropbox.com/scl/fi/4b0m1qklj79m2ua0464ea/shqip360logo.png?rlkey=de5xipzkkbkvim9qkndajfww7&st=8kbg2cjj&dl=1" alt="Logo" class="h-8 object-contain" />
           </a>
-          <button id="mobileMenuBtn" class="mobile-menu-btn">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Hap Menunë">
             <i class="fas fa-bars"></i>
           </button>
         </div>
@@ -1553,11 +1752,11 @@
         <!-- Brand -->
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
-              <span class="font-display text-2xl font-black text-gray-900">P</span>
+            <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shadow-gold">
+              <img src="https://www.dropbox.com/scl/fi/4b0m1qklj79m2ua0464ea/shqip360logo.png?rlkey=de5xipzkkbkvim9qkndajfww7&st=8kbg2cjj&dl=1" alt="PORTALI" class="w-10 h-10 object-contain" />
             </div>
             <div>
-              <h3 class="font-display text-xl font-black">PORTALI</h3>
+              <img src="https://www.dropbox.com/scl/fi/4b0m1qklj79m2ua0464ea/shqip360logo.png?rlkey=de5xipzkkbkvim9qkndajfww7&st=8kbg2cjj&dl=1" alt="PORTALI" class="h-6 object-contain" />
               <p class="text-xs text-gray-400">Lajme të fundit në shqip</p>
             </div>
           </div>
@@ -1652,10 +1851,10 @@
         <span class="bottom-nav-icon"><i class="fas fa-magnifying-glass"></i></span>
         <span>Kërko</span>
       </a>
-      <a href="#/admin" data-nav class="bottom-nav-link" data-tab="admin">
-        <span class="bottom-nav-icon"><i class="fas fa-user-gear"></i></span>
-        <span>Paneli</span>
-      </a>
+      <button id="bottomThemeToggle" class="bottom-nav-link" data-tab="theme" type="button">
+        <span class="bottom-nav-icon"><i class="fas fa-moon"></i></span>
+        <span>Temë</span>
+      </button>
     </div>
   </nav>
 
@@ -1663,17 +1862,11 @@
   <div class="mobile-drawer" id="mobileDrawer">
     <div class="mobile-drawer-overlay" data-close></div>
     <div class="mobile-drawer-panel">
-      <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+      <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-gray-50 to-white">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl gradient-gold flex items-center justify-center shadow-gold">
-            <span class="font-display text-xl font-black text-gray-900">P</span>
-          </div>
-          <div>
-            <h3 class="font-display text-lg font-black text-gray-900">PORTALI</h3>
-            <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em]">Menu</p>
-          </div>
+          <img src="https://www.dropbox.com/scl/fi/4b0m1qklj79m2ua0464ea/shqip360logo.png?rlkey=de5xipzkkbkvim9qkndajfww7&st=8kbg2cjj&dl=1" alt="Logo" class="h-10 object-contain" />
         </div>
-        <button class="mobile-menu-btn" data-close>
+        <button class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-all" data-close aria-label="Mbyll Menunë">
           <i class="fas fa-times"></i>
         </button>
       </div>
@@ -1702,9 +1895,9 @@
     const DEFAULT_CATEGORIES = [
       { slug: 'lajme', label: 'Lajme', icon: 'fa-newspaper', color: 'red', gradient: 'gradient-red', bgFrom: 'from-red-50', bgTo: 'to-rose-50', text: 'text-red-700', border: 'border-red-300', accent: '#dc2626',
         subcategories: [
-          { slug: 'kosove', label: 'Kosovë', icon: 'fas fa-flag', accent: '#dc2626' },
-          { slug: 'shqiperi', label: 'Shqipëri', icon: 'fas fa-flag', accent: '#e11d48' },
-          { slug: 'maqedonia-e-veriut', label: 'Maqedonia e Veriut', icon: 'fas fa-flag-checkered', accent: '#f97316' },
+          { slug: 'kosove', label: 'Kosovë', icon: 'fi fi-xk', accent: '#dc2626' },
+          { slug: 'shqiperi', label: 'Shqipëri', icon: 'fi fi-al', accent: '#e11d48' },
+          { slug: 'maqedonia-e-veriut', label: 'Maqedonia e Veriut', icon: 'fi fi-mk', accent: '#f97316' },
           { slug: 'diaspora', label: 'Diaspora', icon: 'fas fa-plane-departure', accent: '#f59e0b' },
           { slug: 'kronika-e-zeze', label: 'Kronika e Zezë', icon: 'fas fa-gavel', accent: '#64748b' }
         ]
@@ -2021,7 +2214,7 @@
       const users = [
         { id: uid(), username: 'admin', password: 'admin123', role: ROLES.ADMIN, name: 'Administrator', createdAt: now - 1000 * 60 * 60 * 24 },
         { id: uid(), username: 'redaktor', password: 'redaktor123', role: ROLES.EDITOR, name: 'Redaktor Kryesor', createdAt: now - 1000 * 60 * 60 * 24 },
-        { id: uid(), username: 'gazetar', password: 'gazetar123', role: ROLES.REPORTER, name: 'Gazetar', createdAt: now - 1000 * 60 * 60 * 24 },
+        { id: uid(), username: 'gazetar', password: 'gazetar123', role: ROLES.REPORTER, name: 'Gazetar', createdAt: now - 1000 * 60 * 60 * 24 }
       ];
 
       return {
@@ -2359,7 +2552,7 @@
                           ${subCat ? `<span class="badge-premium !px-2 !py-0.5 !text-[9px] tracking-widest uppercase shadow-lg backdrop-blur-md bg-white/20 text-white border border-white/20">${escapeHtml(subCat.label)}</span>` : ''}
                         </div>
                         
-                        <h2 class="font-display font-black text-white leading-[1.1] ${titleClass} drop-shadow-lg line-clamp-3 mb-1 group-hover:text-amber-400 transition-colors">
+                        <h2 class="font-display font-black text-white leading-[1.15] ${titleClass} drop-shadow-lg line-clamp-3 mb-1 transition-colors hero-title-pill">
                           ${escapeHtml(a.title)}
                         </h2>
 
@@ -2550,12 +2743,15 @@
           </div>
           ${cat.subcategories ? `
             <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              ${cat.subcategories.map(sub => `
+              ${cat.subcategories.map(sub => {
+                const isFlag = sub.icon && sub.icon.startsWith('fi ');
+                return `
                 <a href="#/nenkategoria/${sub.slug}" data-nav class="flex items-center gap-2 p-3 bg-white rounded-xl border hover:shadow-lg transition-all group" style="border-color: ${cat.accent}30;">
-                  <span class="${sub.icon} group-hover:scale-110 transition-transform" style="color: ${cat.accent};"></span>
+                  ${isFlag ? `<span class="${sub.icon} group-hover:scale-110 transition-transform" style="width:20px;height:15px;border-radius:2px;"></span>` : `<i class="${sub.icon} group-hover:scale-110 transition-transform" style="color: ${cat.accent};"></i>`}
                   <span class="font-semibold text-sm" style="color: ${cat.accent};">${escapeHtml(sub.label)}</span>
                 </a>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           ` : ''}
         </div>
@@ -2597,7 +2793,7 @@
           <div class="rounded-3xl p-8 shadow-luxury" style="background: linear-gradient(135deg, ${accent}12, ${accent}05);">
             <div class="flex items-center gap-6">
               <div class="w-20 h-20 rounded-2xl bg-white shadow-lg flex items-center justify-center">
-                <span class="${sub.icon} text-4xl" style="color: ${accent};"></span>
+                ${sub.icon && sub.icon.startsWith('fi ') ? `<span class="${sub.icon}" style="width:48px;height:36px;border-radius:4px;"></span>` : `<i class="${sub.icon} text-4xl" style="color: ${accent};"></i>`}
               </div>
               <div>
                 <h1 class="font-display text-4xl font-black" style="color: ${accent};">${escapeHtml(sub.label)}</h1>
@@ -2657,55 +2853,35 @@
 
           <div class="card-premium overflow-hidden bg-white">
             ${img ? `
-              <div class="relative h-[300px] md:h-[500px]">
-                <img src="${img}" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a2e] via-[#1a1a2e]/60 to-transparent"></div>
-                
-                <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-                  <div class="max-w-4xl mx-auto">
-                    <div class="flex flex-wrap gap-3 mb-4 animate-fade-in-up">
-                       ${a.breaking ? `<span class="px-3 py-1 rounded-full bg-red-600/90 text-white text-[10px] font-black uppercase tracking-widest backdrop-blur-sm border border-red-500/50 shadow-[0_0_15px_rgba(220,38,38,0.5)]">E Fundit</span>` : ''}
-                       ${a.featured ? `<span class="px-3 py-1 rounded-full bg-amber-500/90 text-gray-900 text-[10px] font-black uppercase tracking-widest backdrop-blur-sm border border-amber-400/50">Ekskluzive</span>` : ''}
-                       ${cats.map(c => `<span class="px-3 py-1 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors">${escapeHtml(c.label)}</span>`).join('')}
-                    </div>
-                    
-                    <h1 class="font-display text-2xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6 drop-shadow-2xl">
-                      ${escapeHtml(a.title)}
-                    </h1>
-
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-white/10 pt-6">
-                      <div class="text-white/60 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                        <i class="fas fa-clock"></i>
-                        <span>${escapeHtml(fmtDate(a.publishedAt || a.createdAt))}</span>
-                      </div>
-
-                      <!-- Mobile Share -->
-                      <div class="flex lg:hidden gap-3">
-                         <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-blue-600 transition-colors"><i class="fab fa-facebook-f"></i></a>
-                         <a href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-sky-500 transition-colors"><i class="fab fa-twitter"></i></a>
-                         <a href="https://api.whatsapp.com/send?text=${title} ${url}" target="_blank" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-green-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="border-b border-gray-100">
+                <img src="${img}" alt="" class="w-full h-[200px] md:h-[380px] object-cover" />
               </div>
-            ` : `
-              <div class="p-8 bg-gradient-to-br from-gray-50 to-white border-b border-gray-100">
-                <div class="flex flex-wrap gap-2 mb-4">
-                  ${a.breaking ? badge('E Fundit', 'red') : ''}
-                  ${cats.map(c => badge(c.label, c.slug)).join('')}
-                </div>
-                <h1 class="font-display text-4xl font-black leading-tight mb-4 text-gray-900">${escapeHtml(a.title)}</h1>
-                <div class="flex items-center gap-2 text-sm text-gray-500">
-                  <i class="fas fa-clock"></i> ${escapeHtml(fmtDate(a.publishedAt || a.createdAt))}
-                </div>
-              </div>
-            `}
+            ` : ''}
 
             <div class="max-w-4xl mx-auto">
-                <div class="p-6 md:p-10">
+              <div class="px-4 md:px-10 pt-6 md:pt-8 pb-4 md:pb-6 border-b border-gray-100 article-header-mobile">
+                <div class="flex flex-wrap gap-2 mb-4">
+                  ${a.breaking ? `<span class="badge-premium gradient-red text-white"><i class="fas fa-bolt mr-1"></i>E Fundit</span>` : ''}
+                  ${a.featured ? `<span class="badge-premium gradient-gold text-gray-900 shadow-gold"><i class="fas fa-crown mr-1"></i>Ekskluzive</span>` : ''}
+                  ${cats.map(c => badge(c.label, c.slug)).join('')}
+                </div>
+                <h1 class="font-display text-2xl md:text-4xl font-black text-gray-900 leading-tight">
+                  ${escapeHtml(a.title)}
+                </h1>
+                <div class="mt-3 text-xs text-gray-500 flex items-center gap-2">
+                  <i class="fas fa-clock"></i>
+                  <span>${escapeHtml(fmtDate(a.publishedAt || a.createdAt))}</span>
+                </div>
+                <div class="mt-4 flex lg:hidden gap-2">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                  <a href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-sky-500 hover:bg-sky-500 hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                  <a href="https://api.whatsapp.com/send?text=${title} ${url}" target="_blank" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-green-600 hover:bg-green-600 hover:text-white transition-colors"><i class="fab fa-whatsapp"></i></a>
+                </div>
+              </div>
+
+                <div class="p-4 md:p-10 article-content-mobile">
                   ${a.excerpt ? `
-                  <p class="text-xl md:text-2xl text-gray-600 font-display italic leading-relaxed mb-8 pl-6 border-l-4 border-amber-400">
+                  <p class="text-lg md:text-2xl text-gray-600 font-display italic leading-relaxed mb-6 md:mb-8 pl-4 md:pl-6 border-l-4 border-amber-400">
                     ${escapeHtml(a.excerpt)}
                   </p>
                   ` : ''}
@@ -2799,20 +2975,13 @@
               <i class="fas fa-lock text-2xl text-amber-500"></i>
             </div>
             <h1 class="font-display text-2xl font-bold text-gray-900 mb-2">Admin Panel</h1>
-            <p class="text-xs text-gray-500 mb-6">Qasje e kufizuar për stafin.</p>
-            <div class="bg-gray-50 rounded-xl p-4 mb-6 text-left border border-gray-100">
-              <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Kredenciale Demo</div>
-              <ul class="text-xs space-y-2 text-gray-600 font-mono">
-                <li class="flex justify-between"><span>admin</span> <span class="text-gray-400">admin123</span></li>
-                <li class="flex justify-between"><span>redaktor</span> <span class="text-gray-400">redaktor123</span></li>
-              </ul>
-            </div>
+            <p class="text-xs text-gray-500 mb-6">Qasje e kufizuar për stafin e autorizuar.</p>
             <button id="btnOpenLogin" class="btn-premium w-full justify-center !py-2.5 !text-sm shadow-lg hover:shadow-xl"><i class="fas fa-key mr-2"></i>Identifikohu</button>
           </div>
         `;
       }
 
-      const adminTabs = ['artikuj', 'kategori', 'media', 'komente', 'statistika', 'cilësime'];
+      const adminTabs = ['artikuj', 'kategori', 'media', 'komente', 'përdorues', 'statistika', 'cilësime'];
       const allowedTabs = u.role === ROLES.ADMIN ? adminTabs : ['artikuj'];
       let tab = query.get('tab') || 'artikuj';
       if (!allowedTabs.includes(tab)) tab = 'artikuj';
@@ -3025,6 +3194,86 @@
              `}
           </div>
         `;
+      } else if (tab === 'përdorues') {
+        content = `
+          <div class="card-premium overflow-hidden">
+            <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+              <h3 class="font-bold text-sm text-gray-700">Menaxhimi i Përdoruesve</h3>
+              <button id="btnNewUser" class="btn-premium !py-1.5 !px-4 !text-xs"><i class="fas fa-user-plus mr-1"></i> Shto Përdorues</button>
+            </div>
+            <div class="p-5">
+              <div class="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs">
+                <i class="fas fa-info-circle mr-2"></i>
+                <strong>Rolet:</strong> 
+                <span class="ml-2"><strong>Administrator</strong> - Qasje e plotë në të gjitha funksionet</span> • 
+                <span><strong>Redaktor</strong> - Krijon, editon dhe publikon artikuj</span> • 
+                <span><strong>Gazetar</strong> - Vetëm krijon dhe editon artikujt e vet</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-gray-50 text-gray-500 font-medium uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-3">Përdoruesi</th>
+                      <th class="px-4 py-3">Email</th>
+                      <th class="px-4 py-3">Roli</th>
+                      <th class="px-4 py-3">Krijuar</th>
+                      <th class="px-4 py-3 text-right">Veprime</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    ${state.users.map(usr => `
+                      <tr class="hover:bg-gray-50/80 transition-colors group">
+                        <td class="px-4 py-3">
+                          <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white font-bold text-xs">
+                              ${escapeHtml(usr.name?.charAt(0) || 'U')}
+                            </div>
+                            <div>
+                              <div class="font-bold text-gray-900">${escapeHtml(usr.name)}</div>
+                              <div class="text-[10px] text-gray-400">@${escapeHtml(usr.username)}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-4 py-3 text-gray-600">${escapeHtml(usr.email || '-')}</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold ${usr.role === ROLES.ADMIN ? 'bg-purple-100 text-purple-700' : usr.role === ROLES.EDITOR ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600'}">
+                            <i class="fas ${usr.role === ROLES.ADMIN ? 'fa-crown' : usr.role === ROLES.EDITOR ? 'fa-edit' : 'fa-pen'}"></i>
+                            ${escapeHtml(usr.role)}
+                          </span>
+                        </td>
+                        <td class="px-4 py-3 text-gray-500">${escapeHtml(fmtDateShort(usr.createdAt))}</td>
+                        <td class="px-4 py-3 text-right">
+                          <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="btnEditUser w-7 h-7 flex items-center justify-center rounded bg-gray-100 text-gray-600 hover:bg-amber-500 hover:text-white transition-all" data-id="${usr.id}" title="Edito">
+                              <i class="fas fa-pen text-[10px]"></i>
+                            </button>
+                            ${usr.id !== u.id ? `
+                              <button class="btnDeleteUser w-7 h-7 flex items-center justify-center rounded bg-gray-100 text-gray-600 hover:bg-red-500 hover:text-white transition-all" data-id="${usr.id}" title="Fshi">
+                                <i class="fas fa-trash text-[10px]"></i>
+                              </button>
+                            ` : ''}
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        setTimeout(() => {
+          $('#btnNewUser')?.addEventListener('click', () => openUserEditor());
+          $$('.btnEditUser').forEach(btn => btn.addEventListener('click', () => openUserEditor(btn.dataset.id)));
+          $$('.btnDeleteUser').forEach(btn => btn.addEventListener('click', () => {
+            if (!confirm('Jeni të sigurt që doni të fshini këtë përdorues?')) return;
+            state.users = state.users.filter(x => x.id !== btn.dataset.id);
+            saveState();
+            rebuildIndex();
+            toast('Përdoruesi u fshi', 'success');
+            render();
+          }));
+        }, 0);
       } else if (tab === 'cilësime') {
         const renderAdControl = (key, label, dim) => {
           const slot = state.settings.adSlots?.[key] || {};
@@ -3161,7 +3410,7 @@
             <nav class="card-premium overflow-hidden flex flex-col p-2 gap-1">
               ${allowedTabs.map(t => `
                 <a href="#/admin?tab=${t}" data-nav class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${tab === t ? 'bg-gray-100 text-gray-900 font-bold shadow-sm' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}">
-                  <i class="fas fa-${t === 'artikuj' ? 'newspaper' : t === 'media' ? 'images' : t === 'komente' ? 'comments' : t === 'statistika' ? 'chart-bar' : t === 'kategori' ? 'layer-group' : 'cog'} w-5 text-center ${tab === t ? 'text-amber-500' : 'text-gray-400'}"></i>
+                  <i class="fas fa-${t === 'artikuj' ? 'newspaper' : t === 'media' ? 'images' : t === 'komente' ? 'comments' : t === 'statistika' ? 'chart-bar' : t === 'kategori' ? 'layer-group' : t === 'përdorues' ? 'users' : 'cog'} w-5 text-center ${tab === t ? 'text-amber-500' : 'text-gray-400'}"></i>
                   ${t.charAt(0).toUpperCase() + t.slice(1)}
                 </a>
               `).join('')}
@@ -3666,6 +3915,139 @@
       });
     };
 
+    const openUserEditor = (userId = null) => {
+      const u = currentUser();
+      if (!u || u.role !== ROLES.ADMIN) return toast('Nuk keni akses', 'error');
+
+      const isEdit = !!userId;
+      const user = isEdit ? idx.usersById.get(userId) : {
+        username: '',
+        name: '',
+        email: '',
+        password: '',
+        role: ROLES.REPORTER
+      };
+
+      if (isEdit && !user) return toast('Përdoruesi nuk u gjet', 'error');
+
+      const root = $('#modalRoot');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div class="absolute inset-0 modal-backdrop"></div>
+          <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-premium overflow-hidden">
+            <div class="gradient-luxury p-6 text-white flex justify-between items-center">
+              <h2 class="font-display text-xl font-black">${isEdit ? 'Edito Përdoruesin' : 'Përdorues i Ri'}</h2>
+              <button id="modalClose" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-all"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="userForm" class="p-6 space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Emri i Plotë *</label>
+                  <input name="name" class="search-premium w-full !py-2 !text-sm" value="${escapeHtml(user.name || '')}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Username *</label>
+                  <input name="username" class="search-premium w-full !py-2 !text-sm" value="${escapeHtml(user.username || '')}" required ${isEdit ? 'readonly' : ''} />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Email</label>
+                <input name="email" type="email" class="search-premium w-full !py-2 !text-sm" value="${escapeHtml(user.email || '')}" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">${isEdit ? 'Fjalëkalimi i Ri (lëre bosh për të mos ndryshuar)' : 'Fjalëkalimi *'}</label>
+                <input name="password" type="password" class="search-premium w-full !py-2 !text-sm" ${isEdit ? '' : 'required'} />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Roli *</label>
+                <select name="role" class="search-premium w-full !py-2 !text-sm">
+                  <option value="${ROLES.ADMIN}" ${user.role === ROLES.ADMIN ? 'selected' : ''}>
+                    👑 Administrator - Qasje e plotë
+                  </option>
+                  <option value="${ROLES.EDITOR}" ${user.role === ROLES.EDITOR ? 'selected' : ''}>
+                    ✏️ Redaktor - Krijon, editon dhe publikon
+                  </option>
+                  <option value="${ROLES.REPORTER}" ${user.role === ROLES.REPORTER ? 'selected' : ''}>
+                    📝 Gazetar - Vetëm krijon artikuj
+                  </option>
+                </select>
+              </div>
+              
+              <div class="p-4 bg-gray-50 rounded-xl text-xs text-gray-600">
+                <div class="font-bold mb-2">Lejet sipas rolit:</div>
+                <ul class="space-y-1">
+                  <li><strong>Administrator:</strong> Menaxhon përdorues, kategori, media, cilësime, artikuj</li>
+                  <li><strong>Redaktor:</strong> Krijon, editon dhe publikon artikuj; moderon komente</li>
+                  <li><strong>Gazetar:</strong> Vetëm krijon dhe editon artikujt e vet (nuk mund të publikojë)</li>
+                </ul>
+              </div>
+
+              <div class="flex gap-3 pt-4">
+                <button type="button" id="btnCancel" class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 font-bold text-gray-600 hover:bg-gray-50">Anulo</button>
+                <button type="submit" class="flex-1 btn-premium justify-center">
+                  <i class="fas fa-save mr-2"></i>${isEdit ? 'Ruaj Ndryshimet' : 'Krijo Përdoruesin'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
+      const close = () => root.innerHTML = '';
+      $('#modalClose').addEventListener('click', close);
+      $('#btnCancel').addEventListener('click', close);
+      root.querySelector('.modal-backdrop').addEventListener('click', close);
+
+      $('#userForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const name = fd.get('name').trim();
+        const username = fd.get('username').trim();
+        const email = fd.get('email').trim();
+        const password = fd.get('password');
+        const role = fd.get('role');
+
+        if (!name || !username) return toast('Emri dhe username janë të detyrueshëm', 'error');
+        if (!isEdit && !password) return toast('Fjalëkalimi është i detyrueshëm', 'error');
+
+        // Check for duplicate username
+        if (!isEdit && state.users.find(x => x.username === username)) {
+          return toast('Ky username ekziston!', 'error');
+        }
+
+        const now = Date.now();
+
+        if (isEdit) {
+          const idx = state.users.findIndex(x => x.id === userId);
+          if (idx !== -1) {
+            state.users[idx] = {
+              ...state.users[idx],
+              name,
+              email,
+              role,
+              ...(password ? { password } : {})
+            };
+          }
+        } else {
+          state.users.push({
+            id: uid(),
+            username,
+            name,
+            email,
+            password,
+            role,
+            createdAt: now
+          });
+        }
+
+        saveState();
+        rebuildIndex();
+        close();
+        toast(isEdit ? 'Përdoruesi u përditësua' : 'Përdoruesi u krijua me sukses', 'success');
+        render();
+      });
+    };
+
     const openSubCategoryEditor = (parentSlug) => {
       const parent = state.categories.find(c => c.slug === parentSlug);
       if (!parent) return;
@@ -4085,9 +4467,10 @@
                   <div class="dropdown-content">
                     ${c.subcategories.map(sub => {
                       const subAccent = sub.accent || c.accent;
+                      const isFlag = sub.icon && sub.icon.startsWith('fi ');
                       return `
                       <a href="#/nenkategoria/${sub.slug}" data-nav class="dropdown-item" data-sub="${sub.slug.split('-')[0]}" style="--item-accent: ${subAccent}; --item-icon-bg: linear-gradient(135deg, ${subAccent}20, ${subAccent}10); --item-gradient: linear-gradient(135deg, ${subAccent}14, ${subAccent}06); --item-shadow: ${subAccent}55;">
-                        <span class="item-icon"><span class="${sub.icon}"></span></span>
+                        <span class="item-icon">${isFlag ? `<span class="${sub.icon}" style="width:20px;height:15px;border-radius:2px;"></span>` : `<i class="${sub.icon}"></i>`}</span>
                         <span class="item-text">
                           <span class="item-title">${escapeHtml(sub.label)}</span>
                           <span class="item-desc">Lajmet e fundit</span>
@@ -4150,7 +4533,7 @@
                     ${subList.map(sub => `
                       <a href="#/nenkategoria/${sub.slug}" data-nav class="mobile-drawer-link" style="font-size: 11px; text-transform: none; letter-spacing: 0.02em;">
                         <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: ${c.accent}12; color: ${c.accent};">
-                          <i class="${sub.icon} text-[10px]"></i>
+                          ${sub.icon.includes('fi') ? `<span class="${sub.icon}"></span>` : `<i class="${sub.icon} text-[10px]"></i>`}
                         </span>
                         <span>${escapeHtml(sub.label)}</span>
                       </a>
@@ -4183,7 +4566,7 @@
         if (first === 'home' || first === '') active = tab === 'home';
         else if (first === 'kategoria' || first === 'nenkategoria') active = tab === 'lajme';
         else if (first === 'kerko') active = tab === 'kerko';
-        else if (first === 'admin') active = tab === 'admin';
+        else if (first === 'admin') active = tab === 'menu';
         link.classList.toggle('active', active);
       });
     };
@@ -4205,13 +4588,13 @@
         toast(document.documentElement.classList.contains('dark') ? 'Tema e errët' : 'Tema e çelët', 'success');
       });
 
-      $('#btnSearch').addEventListener('click', () => {
-        const q = $('#globalSearch').value.trim();
+      $('#btnSearch')?.addEventListener('click', () => {
+        const q = $('#globalSearch')?.value.trim();
         location.hash = q ? `#/kerko?q=${encodeURIComponent(q)}` : '#/kerko';
       });
 
-      $('#globalSearch').addEventListener('keydown', e => {
-        if (e.key === 'Enter') $('#btnSearch').click();
+      $('#globalSearch')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') $('#btnSearch')?.click();
       });
 
       $('#btnNewsletter').addEventListener('click', () => {
@@ -4227,10 +4610,11 @@
       const bottomNav = $('#bottomNav');
       const drawer = $('#mobileDrawer');
       const mobileBtn = $('#mobileMenuBtn');
-      if (bottomNav) bottomNav.style.display = window.matchMedia('(max-width: 768px)').matches ? 'block' : 'none';
-      window.addEventListener('resize', () => {
-        if (bottomNav) bottomNav.style.display = window.matchMedia('(max-width: 768px)').matches ? 'block' : 'none';
-      });
+      const bottomThemeToggle = $('#bottomThemeToggle');
+
+      if (bottomNav && window.matchMedia('(max-width: 768px)').matches) {
+        bottomNav.style.display = 'block';
+      }
 
       if (mobileBtn && drawer) {
         mobileBtn.addEventListener('click', () => {
@@ -4264,6 +4648,15 @@
             list.classList.toggle('open');
             btn.classList.toggle('open');
           });
+        });
+      }
+
+      if (bottomThemeToggle) {
+        bottomThemeToggle.addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          const icon = bottomThemeToggle.querySelector('i');
+          if (icon) icon.className = document.documentElement.classList.contains('dark') ? 'fas fa-sun' : 'fas fa-moon';
+          toast(document.documentElement.classList.contains('dark') ? 'Tema e errët' : 'Tema e çelët', 'success');
         });
       }
 
@@ -4322,6 +4715,12 @@
       render();
       window.addEventListener('hashchange', render);
       initWeather();
+
+      const intro = $('#logoIntro');
+      if (intro) {
+        setTimeout(() => intro.classList.add('done'), 2600);
+        setTimeout(() => intro.remove(), 3200);
+      }
     };
 
     boot();
